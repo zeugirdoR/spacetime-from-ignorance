@@ -43,7 +43,7 @@ This work bridges measure theory, information geometry, nonparametric statistics
 
 ## Repository Layout
 
-- `paper/Spacetime_From_Ignorance.pdf` & `paper/Spacetime_From_Ignorance.tex` — 19-page co-authored manuscript + vector figures.
+- `paper/Spacetime_From_Ignorance.pdf` & `paper/Spacetime_From_Ignorance.tex` — 22-page co-authored manuscript + vector figures + Historical Epilogue (1902–2026) & archival MaxEnt group photographs (Cambridge 1988, Saratoga Springs 2007).
 - `lean/SpacetimeFromIgnorance.lean` — Standalone Lean 4.36.0 bare-kernel formalization (`1,256` lines, `18` theorems, `0 sorry`, `0` external imports).
 - `scripts/verify_paper_numerics.py` — Complete SymPy tensor/curvature & high-precision quadrature verification suite.
 - `scripts/run_simmy_lean_suite.py` & `scripts/simmy_compression_report.json` — `Simmy` MDL algebraic compression (`296.0 -> 100.0` MDL, `2.96x`) + Lean axiom audit.

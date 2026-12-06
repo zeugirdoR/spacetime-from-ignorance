@@ -426,6 +426,33 @@ Let us summarize the road traveled from~\cite{rodriguez1998,rodriguez2003} to th
 Whether physical spacetime literally \emph{is} an infinite-dimensional statistical inference engine or shares its universal symmetry and bounded-ignorance architecture remains an empirical question for physics---and one far too rich for a single human or machine session to exhaust alone. All code, proofs, and scripts are openly published at \url{https://github.com/zeugirdoR/spacetime-from-ignorance} for independent verification and critique. What is no longer a guess is the mathematics: \emph{uncertainty without premature normalization already carries an arrow of surviving volume, a causal lightcone, static horizons, and the Hilbert curvature cost.}
 
 % ============================================================================
+\section{Historical Epilogue: From \emph{Science and Hypothesis} to \emph{Spacetime from Ignorance} (1902--2026)}\label{sec:epilogue}
+
+Ideas that eventually look inevitable often take a century to meet because their pieces live in separate tribes. It is worth recording how the geometric pieces of this paper actually came together.
+
+\paragraph{Poincar\'e's Unbridged Divide (1902).}
+In \emph{La Science et l'Hypoth\`ese}~\cite{poincare1902}, Henri Poincar\'e held both halves of geometric inference in his hands without connecting them. In Part~II, he derived the hyperbolic disk from Lie transformation groups and imagined sentient beings in a medium of refractive index $n(r) \propto (R^2 - r^2)^{-1}$ whose rulers shrink toward an unreachable boundary horizon; in Chapter~XI (\emph{Calcul des probabilit\'es}), he exposed how flat coordinate priors $p(\theta)\,d\theta$ contradict themselves under nonlinear reparameterizations $\theta \mapsto \theta^3$. Yet because Poincar\'e evaluated geometry $G$ and physical laws $P$ separately rather than minimizing Rissanen's two-part description length $L(G) + L(P \mid G)$~\cite{rissanen1978}, he declared Euclidean flatness an unfalsifiable convention in physical space and treated continuous priors as arbitrary conventions in parameter space.
+
+\paragraph{Whitney, Courant--Robbins, and Why Scalar-Field Priors Were Missed (1936--1989).}
+Behind the twentieth-century confusion over ``non-informative priors'' lay a mathematical timing accident: the intrinsic concept of a smooth manifold independent of ambient Euclidean coordinates was not formalized until Hassler Whitney's 1936 theorem~\cite{whitney1936}. Whitney was the doctoral advisor of Herbert Robbins (Ph.D.\ Harvard, 1938), who co-authored \emph{What Is Mathematics?} with Richard Courant in 1941~\cite{courantrobbins1941} and later mentored C.C.R.\ at Columbia~\cite{robbins1964}. Without Whitney's manifold viewpoint, neither the 1945 Calcutta geodesic-distance note (whose author candidly recounted to C.C.R.\ during a sabbatical at Penn State that differential-geometry texts were unavailable to him at the time, so he viewed his quadratic form algebraically rather than as an intrinsic Riemannian manifold) nor the 1946 Cambridge square-root-determinant rule (whose author worked at Cambridge decades after General Relativity yet treated $\sqrt{\det g}$ as a coordinate Jacobian factor relative to flat Lebesgue $d\theta$---an ``integral of the second kind''---and immediately abandoned the hyperbolic volume $2$-form $\sigma^{-2}\,d\mu\wedge d\sigma$ of the Gaussian Poincar\'e half-plane for the ad hoc rule $\sigma^{-1}\,d\mu\,d\sigma$) grasped priors as geometry. Subsequent Bayesian expositions fared no better: Box and Tiao's ``locally uniform'' translation heuristic fails whenever the Riemann curvature tensor is nonzero, and Kass's 1989 \emph{Statistical Science} review continued to treat prior densities as coordinate functions. Conversely, the pioneers of statistical differential geometry---Chentsov~\cite{chentsov1972} (who proved invariance uniqueness only on finite discrete simplices under a hidden quadratic inner-product restriction that misses the sufficient-invariant Finsler metrics $H_\varepsilon(v)$ constructed in~\cite{rodriguez1989metrics}), Amari~\cite{amari1985} (who built the dual $\alpha$-connection calculus without introducing priors on parameters at all), and Dawid~\cite{dawid1975} (both a Bayesian and an early architect of statistical connections at UCL, where conversations with C.C.R.\ confirmed that the $\sigma^{-1}$ rule admits no geometric defense)---stopped short of the resolution introduced in 1987~\cite{rodriguez1989metrics,rodriguez1991euclid,rodriguez1991robust}: \emph{parameter priors make mathematical sense if and only if formulated as weight-$0$ scalar fields $\pi(\theta)$ multiplying the Information Riemannian volume $d$-form $\sqrt{\det G_{\mathrm{Info}}(\theta)}\,d\theta^1\wedge\dots\wedge d\theta^d$, with the constant scalar field $\pi_0 \equiv 1$ expressing total ignorance.}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/maxent1988_cambridge.jpg}\\[0.25em]
+  {\footnotesize\textbf{(a)} 8th MaxEnt Workshop, St.\ John's College, Cambridge (August 1--5, 1988; frontispiece of~\cite{rodriguez1989metrics}).}\\[0.85em]
+  \includegraphics[width=0.84\textwidth]{figures/maxent2007_saratoga.jpg}\\[0.25em]
+  {\footnotesize\textbf{(b)} 27th MaxEnt Workshop, Saratoga Springs, New York (July 8--13, 2007; \texttt{omega8008} archive).}
+  \caption{Two MaxEnt gatherings spanning the road from continuous Information volume elements to spacetime geometry. \textbf{(a)} At St.\ John's College, Cambridge (1988), where C.C.R.\ introduced the continuous Information Riemannian volume element alongside Skilling and Gull's entropic factor~\cite{rodriguez1989metrics}: official key identifies \textbf{Carlos Rodr\'iguez} (\#15, fourth row from bottom, far left, next to \#14 Juana Sanchez), \textbf{Myron Tribus} (\#31, third row, second from left), \textbf{David Hestenes} (\#39, third row, center-left, creator of $\mathrm{STA}$), \textbf{Jacob Bekenstein} (\#53, second row, sixth from left), and seated in the front row: \textbf{Gary Erickson} (\#71), \textbf{G.\ Larry Bretthorst} (\#72), \textbf{W.\ T.\ Grandy, Jr.}\ (\#73), \textbf{C.\ Ray Smith} (\#74), \textbf{Steve Gull} (\#75), \textbf{John Skilling} (\#78), and \textbf{Edwin T.\ Jaynes} (\#79, arms folded). \textbf{(b)} Nineteen years later at Saratoga Springs (2007): \textbf{G.\ Larry Bretthorst} (front row, far left), \textbf{Phil Gregory} (second from left), \textbf{Kevin Knuth} (fifth from left), \textbf{John Skilling} (third row, center), \textbf{Ken Hanson} (back row, center-right), \textbf{Carlos Rodr\'iguez} (third row right, dark shirt with badge), \textbf{Shun-ichi Amari} (immediately above right of C.C.R.), \textbf{Tom Loredo} (top row right), and \textbf{Ariel Caticha} (second row, far right).}
+  \label{fig:maxent-history}
+\end{figure}
+
+\paragraph{Seattle (1986), Cambridge (1988), and the Continuous Volume Element.}
+Reading Courant and Robbins's chapter on non-Euclidean projective cross-ratios alongside Kullback's divergence monograph in 1987 revealed that Bayes's theorem acts as a fractional-linear projective transformation on odds ratios and induces intrinsic hyperbolic curvature on hypothesis spaces~\cite{rodriguez1991euclid}. Already at the Seattle University MaxEnt workshops (August 1986 and August 1987), Edwin T.\ Jaynes, Myron Tribus, Steve Gull, Jorma Rissanen, John Skilling, David Hestenes, and C.C.R.\ had gathered in the same foundational proceedings~\cite{rodriguez1988ignorance}---where Rissanen's \emph{Stochastic Complexity and the Maximum Entropy Principle} (p.~161), Skilling's \emph{The Axioms of Maximum Entropy} (p.~173), and C.C.R.'s \emph{Understanding Ignorance} (p.~189) stand as three consecutive chapters. One summer later at St.\ John's College, Cambridge (August 1988; Figure~\ref{fig:maxent-history}a), Skilling and Gull had formulated the entropic factor $\exp(\alpha S)$ over discrete pixel grids for \texttt{MemSys}, and C.C.R.\ showed them the continuous Information Riemannian volume element $\eta(d\theta) = \sqrt{\det G_{\mathrm{Info}}(\theta)}\,d\theta$ required to integrate entropic priors on curved manifolds~\cite{rodriguez1989metrics}.
+
+\paragraph{From Cruising Hypothesis Space to Unnormalized Spacetime (1998--2026).}
+Ten years after Cambridge, the companion papers \emph{Are We Cruising a Hypothesis Space?}~\cite{rodriguez1998} and \emph{Unreal Probabilities: Partial Truth with Clifford Numbers}~\cite{rodriguez1998unreal} proposed that relativistic spacetime and Hestenes's $\mathrm{STA} = \mathcal{C}\ell(1,3)$~\cite{hestenes1966} emerge from cruising an infinite-dimensional statistical manifold under the Hilbert action. Nonparametric Hellinger recovery~\cite{rodriguez2000ometric} isolated the unique integer exponent at $D = 4$; \emph{A Geometric Theory of Ignorance}~\cite{rodriguez2003} lifted inference into the unnormalized Hellinger--Neveu--Zhu--Rohwer cone $\Ptilde(\Xcal)$ and linked curvature complexity to Perelman's fixed-measure functional~\cite{perelman2002}; the Saratoga Springs MaxEnt workshop (Figure~\ref{fig:maxent-history}b) brought the MaxEnt and information-geometry communities onto the same staircase; and \emph{The Droplet}~\cite{rodriguez2026} introduced the bounded-surprise escort action ($0 < \nu < 1$) whose surviving volume $t > 0$ completes the $(1, d)$ Lorentzian lightcone, static causal horizons, on-shell Einstein--Hilbert curvature deficit, and conditional $(1, 3)$ pincer certified here.
+
+% ============================================================================
 \begin{thebibliography}{99}
 \raggedright
 
@@ -440,10 +467,25 @@ A.\ Caticha,
 \emph{J.\ Phys.\ A: Math.\ Theor.}\ \textbf{44}, 225303 (2011); see also
 \emph{Entropic Physics: Probability, Entropy, and the Foundations of Physics} (2021).
 
+\bibitem{chentsov1972}
+N.\ N.\ Chentsov,
+\emph{Statistical Decision Rules and Optimal Inference},
+Nauka, Moscow (1972) [English transl.: Translations of Mathematical Monographs, Vol.~53, Amer.\ Math.\ Soc., Providence, RI, 1982].
+
+\bibitem{courantrobbins1941}
+R.\ Courant and H.\ Robbins,
+\emph{What Is Mathematics? An Elementary Approach to Ideas and Methods},
+Oxford University Press, New York (1941).
+
 \bibitem{csiszar1975}
 I.\ Csisz\'ar,
 ``$I$-Divergence Geometry of Probability Distributions and Minimization Problems,''
 \emph{Ann.\ Probab.}\ \textbf{3}(1), 146--158 (1975).
+
+\bibitem{dawid1975}
+A.\ P.\ Dawid,
+``Discussion of Professor Efron's Paper,''
+\emph{Ann.\ Statist.}\ \textbf{3}(6), 1231--1234 (1975); ``Further Comments on Some Comments on a Paper by Bradley Efron,'' \emph{Ann.\ Statist.}\ \textbf{5}(6), 1249 (1977).
 
 \bibitem{efron1975}
 B.\ Efron,
@@ -510,6 +552,11 @@ G.\ Perelman,
 ``The Entropy Formula for the Ricci Flow and Its Geometric Applications,''
 \texttt{arXiv:math/0211159} (2002).
 
+\bibitem{poincare1902}
+H.\ Poincar\'e,
+\emph{La Science et l'Hypoth\`ese},
+Ernest Flammarion, Paris (1902) [English transl.: \emph{Science and Hypothesis}, Walter Scott Publishing, London, 1905].
+
 \bibitem{rissanen1978}
 J.\ Rissanen,
 ``Modeling by Shortest Data Description,''
@@ -519,6 +566,11 @@ J.\ Rissanen,
 H.\ Robbins,
 ``The Empirical Bayes Approach to Statistical Decision Problems,''
 \emph{Ann.\ Math.\ Statist.}\ \textbf{35}(1), 1--20 (1964).
+
+\bibitem{rodriguez1988ignorance}
+C.\ C.\ Rodr\'iguez,
+``Understanding Ignorance,''
+in G.\ J.\ Erickson and C.\ R.\ Smith (eds.), \emph{Maximum-Entropy and Bayesian Methods in Science and Engineering, Vol.~1: Foundations}, pp.~189--204, Kluwer Academic Publishers, Dordrecht (1988) [following J.\ Rissanen, ``Stochastic Complexity and the Maximum Entropy Principle,'' pp.~161--171, and J.\ Skilling, ``The Axioms of Maximum Entropy,'' pp.~173--187].
 
 \bibitem{rodriguez1989metrics}
 C.\ C.\ Rodr\'iguez,
@@ -564,6 +616,11 @@ C.\ C.\ Rodr\'iguez,
 A.\ D.\ Sakharov,
 ``Vacuum Quantum Fluctuations in Curved Space and the Theory of Gravitation,''
 \emph{Dokl.\ Akad.\ Nauk SSSR}\ \textbf{177}, 70--71 (1967) [\emph{Sov.\ Phys.\ Dokl.}\ \textbf{12}, 1040--1041 (1968)].
+
+\bibitem{whitney1936}
+H.\ Whitney,
+``Differentiable Manifolds,''
+\emph{Ann.\ of Math.}\ \textbf{37}(3), 645--680 (1936).
 
 \bibitem{zhu1998}
 H.\ Zhu and R.\ Rohwer,
