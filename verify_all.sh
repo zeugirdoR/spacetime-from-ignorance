@@ -13,9 +13,9 @@ fi
 echo "=== [2/3] Running SymPy Tensor & Quadrature Verification ==="
 python3 "$ROOT/scripts/verify_paper_numerics.py"
 
-echo "=== [3/3] Auditing Terminology Hygiene ==="
-if grep -rni "fish" "$ROOT/paper/Spacetime_From_Ignorance.tex" "$ROOT/lean/" "$ROOT/portal/" "$ROOT/scripts/"; then
-  echo "ERROR: Forbidden terminology found!"
+echo "=== [3/3] Auditing Terminology & Attribution Hygiene ==="
+if grep -rniE "fish|jeffrey|(\brao\b)|carlos@math|carlos@albany" "$ROOT/paper/Spacetime_From_Ignorance.tex" "$ROOT/lean/" "$ROOT/portal/" "$ROOT/scripts/" "$ROOT/README.md"; then
+  echo "ERROR: Forbidden terminology or email found!"
   exit 1
 fi
 echo "ALL CHECKS PASSED CLEANLY (0 sorry, 0 residuals, 0 terminology violations)."
