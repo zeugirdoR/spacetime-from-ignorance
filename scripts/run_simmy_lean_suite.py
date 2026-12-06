@@ -71,6 +71,12 @@ PAPER_EXPRESSIONS = [
         "raw": "4 * pi * rH^4 * ((2/3)*((1/2)/(6*(5*(1/2) + 2))) - 1/18) * (2 * G00)",
         "sympy_vars": ["rH", "G00"],
     },
+    {
+        "id": "thm8_hellinger_subsphere_deficit",
+        "name": "Totally Geodesic Hellinger Sub-Sphere S^d(2) Curvature Deficit Factor",
+        "raw": "(d * (d - 1) / 4) - (d^2 / 8) - (1 / 2) * 0",
+        "sympy_vars": ["d"],
+    },
 ]
 
 

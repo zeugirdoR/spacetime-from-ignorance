@@ -1,6 +1,6 @@
 {
   "lean_version": "Lean 4.36.0 (bare Init kernel, 0 external imports, 0 sorry)",
-  "lean_compile_seconds": 10.764,
+  "lean_compile_seconds": 11.091,
   "lean_axiom_audit": [
     "'SpacetimeFromIgnorance.theorem1A_hellinger_cone_orthogonal_split' depends on axioms: [propext, Quot.sound]",
     "'SpacetimeFromIgnorance.theorem1B_sta_volume_pseudoscalar_and_spinor_commutation' depends on axioms: [propext]",
@@ -21,11 +21,17 @@
     "'SpacetimeFromIgnorance.theorem6C_jacobson_horizon_area_variation_sign' depends on axioms: [propext, Quot.sound]",
     "'SpacetimeFromIgnorance.theorem7_perelman_unnormalized_measure_vs_conformal_sign' depends on axioms: [propext,",
     "Classical.choice,",
+    "Quot.sound]",
+    "'SpacetimeFromIgnorance.theorem8A_ometric_hellinger_exponent_unique_D4' depends on axioms: [propext, Quot.sound]",
+    "'SpacetimeFromIgnorance.theorem8B_embedded_hellinger_deficit_sign' depends on axioms: [propext, Quot.sound]",
+    "'SpacetimeFromIgnorance.theorem8C_sta_chiral_volume_phase_mod4' depends on axioms: [propext, Quot.sound]",
+    "'SpacetimeFromIgnorance.theorem8D_conditional_1_plus_3_uniqueness_pincer' depends on axioms: [propext,",
+    "Classical.choice,",
     "Quot.sound]"
   ],
-  "simmy_total_mdl_before": 281.0,
-  "simmy_total_mdl_after": 91.0,
-  "simmy_overall_compression_ratio": 3.088,
+  "simmy_total_mdl_before": 296.0,
+  "simmy_total_mdl_after": 100.0,
+  "simmy_overall_compression_ratio": 2.96,
   "all_sympy_residuals_zero": true,
   "expressions": [
     {
@@ -39,7 +45,7 @@
       "mdl_after": 18.0,
       "compression_ratio": 2.944,
       "sympy_exact_zero_residual": true,
-      "elapsed": "5.845612ms"
+      "elapsed": "5.311687ms"
     },
     {
       "id": "thm2_lightcone_selfdual",
@@ -52,7 +58,7 @@
       "mdl_after": 1.0,
       "compression_ratio": 53.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "5.517504ms"
+      "elapsed": "4.422881ms"
     },
     {
       "id": "thm3_static_horizon_metric",
@@ -65,7 +71,7 @@
       "mdl_after": 22.0,
       "compression_ratio": 2.273,
       "sympy_exact_zero_residual": true,
-      "elapsed": "11.553142ms"
+      "elapsed": "10.178756ms"
     },
     {
       "id": "thm4_milne_vacuum_cancellation",
@@ -78,7 +84,7 @@
       "mdl_after": 1.0,
       "compression_ratio": 1.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "2.257205ms"
+      "elapsed": "1.19582ms"
     },
     {
       "id": "thm5_unnormalized_onshell_action",
@@ -91,7 +97,7 @@
       "mdl_after": 11.0,
       "compression_ratio": 3.909,
       "sympy_exact_zero_residual": true,
-      "elapsed": "8.022678ms"
+      "elapsed": "7.866042ms"
     },
     {
       "id": "thm5_normalized_onshell_action",
@@ -104,7 +110,7 @@
       "mdl_after": 18.0,
       "compression_ratio": 2.111,
       "sympy_exact_zero_residual": true,
-      "elapsed": "8.835909ms"
+      "elapsed": "7.174083ms"
     },
     {
       "id": "thm6_hellinger_gauss_egregium",
@@ -117,7 +123,7 @@
       "mdl_after": 9.0,
       "compression_ratio": 3.556,
       "sympy_exact_zero_residual": true,
-      "elapsed": "5.553777ms"
+      "elapsed": "2.749806ms"
     },
     {
       "id": "thm6_jacobson_area_variation",
@@ -130,8 +136,21 @@
       "mdl_after": 11.0,
       "compression_ratio": 1.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "3.462272ms"
+      "elapsed": "2.54259ms"
+    },
+    {
+      "id": "thm8_hellinger_subsphere_deficit",
+      "name": "Totally Geodesic Hellinger Sub-Sphere S^d(2) Curvature Deficit Factor",
+      "raw": "(d * (d - 1) / 4) - (d^2 / 8) - (1 / 2) * 0",
+      "compressed_plain": "d*(1/8)*(d - 2)",
+      "compressed_latex": "\\frac{d \\left(d - 2\\right)}{8}",
+      "where": [],
+      "mdl_before": 15.0,
+      "mdl_after": 9.0,
+      "compression_ratio": 1.667,
+      "sympy_exact_zero_residual": true,
+      "elapsed": "3.526672ms"
     }
   ],
-  "total_suite_seconds": 11.015
+  "total_suite_seconds": 11.322
 }

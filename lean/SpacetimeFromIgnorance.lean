@@ -1041,6 +1041,198 @@ theorem theorem7_perelman_unnormalized_measure_vs_conformal_sign
         exact Int.add_nonneg (int_sq_nonneg x) ih
   refine ⟨⟨by omega, by omega⟩, Int.mul_nonneg (by decide) (hNorm gradPsi)⟩
 
+/-! ===========================================================================
+    SECTION 8: Conditional `(1, 3)` Uniqueness Pincer (`ometric` + Droplet + STA)
+    =========================================================================== -/
+
+/-- Total minus-sign count in `I_d² = (γ₀ γ₁ ⋯ γ_d)²` inside `Cl(1, d)` (`D = d + 1` generators
+    with `γ₀² = +1`, `γ₁² = ⋯ = γ_d² = -1`, and pairwise anticommutation `γ_μ γ_ν = -γ_ν γ_μ`):
+    `(d (d + 1)) / 2` adjacent swaps plus `d` spatial generator squares `γ_k² = -1`. -/
+def cl1dMinusCount (d : Nat) : Nat := (d * (d + 1)) / 2 + d
+
+/-- `I_d² = -1` holds in `Cl(1, d)` iff `cl1dMinusCount d` is odd. -/
+def cl1dSquareIsMinusOne (d : Nat) : Prop := cl1dMinusCount d % 2 = 1
+
+/-- Every vector generator `γ_μ` swaps past the remaining `d` orthogonal generators of `I_d`,
+    giving `γ_μ I_d = (-1)^d I_d γ_μ`; hence `{γ_μ, I_d} = 0` holds iff `d` is odd. -/
+def cl1dAnticommutesWithVectors (d : Nat) : Prop := d % 2 = 1
+
+/-- **Theorem 8A (`ometric.pdf` Eq. 53 — Unique Integer Hellinger Minimax Exponent `D = 4`)**:
+    In `D`-dimensional nonparametric density estimation under positive measure kernels (`s = 2`
+    Hessian bias) and self-dual Hellinger wavefunction loss (`δ = 1/2`), the minimax action
+    exponent `2D / (D + 4)` (`arXiv:physics/0010063`, Eq. 53) is an integer for `1 ≤ D`
+    **if and only if `D = 4`** (where `2 * 4 = 1 * (4 + 4)`). -/
+theorem theorem8A_ometric_hellinger_exponent_unique_D4 (D : Nat) (hD : 1 ≤ D) :
+    ((∃ k : Nat, 2 * D = k * (D + 4)) ↔ D = 4) ∧
+    (2 * 4 = 1 * (4 + 4)) := by
+  refine ⟨⟨?_, ?_⟩, rfl⟩
+  · rintro ⟨k, hk⟩
+    match k with
+    | 0 =>
+        simp only [Nat.zero_mul] at hk
+        omega
+    | 1 =>
+        simp only [Nat.one_mul] at hk
+        omega
+    | m + 2 =>
+        have hge : 2 * (D + 4) ≤ (m + 2) * (D + 4) :=
+          Nat.mul_le_mul_right (D + 4) (by omega)
+        omega
+  · intro h4
+    subst h4
+    exact ⟨1, rfl⟩
+
+/-- **Theorem 8B (Embedded Hellinger Submanifold Gravity Sign Barrier `d ≥ 3`)**:
+    On a totally geodesic `d`-dimensional Hellinger statistical sub-sphere `S^d(2) ⊂ S₂ ⊂ L₂(X)`
+    (`H_S = 0`, `R = d(d - 1)/4`), the cleared `O(r_H²)` Droplet deficit numerator from Theorem 6B
+    is `8 (R - d²/8) = 2 d (d - 1) - d² = d (d - 2)`, which is:
+    - `-1 < 0` at `d = 1` (repulsive / opposite sign to intrinsic Einstein–Hilbert),
+    - `0` at `d = 2` (exact `O(r_H²)` cancellation), and
+    - strictly positive (`> 0`) **if and only if `3 ≤ d`**. -/
+theorem theorem8B_embedded_hellinger_deficit_sign (d : Int) (hd : 1 ≤ d) :
+    (2 * d * (d - 1) - d * d = d * (d - 2)) ∧
+    ((1 : Int) * (1 - 2) = -1 ∧ (2 : Int) * (2 - 2) = 0 ∧ (3 : Int) * (3 - 2) = 3) ∧
+    (0 < d * (d - 2) ↔ 3 ≤ d) := by
+  have hAlg : 2 * d * (d - 1) - d * d = d * (d - 2) := by
+    rw [Int.mul_sub, Int.mul_sub]
+    have h2 : 2 * d * d = d * d + d * d := by
+      rw [Int.two_mul, Int.add_mul]
+    rw [h2]
+    omega
+  refine ⟨hAlg, ⟨rfl, rfl, rfl⟩, ⟨?_, ?_⟩⟩
+  · intro hPos
+    by_cases h3 : 3 ≤ d
+    · exact h3
+    · have h12 : d = 1 ∨ d = 2 := by omega
+      cases h12 with
+      | inl h1 => subst h1; omega
+      | inr h2 => subst h2; omega
+  · intro h3
+    exact Int.mul_pos (by omega) (by omega)
+
+/-- **Theorem 8C (Hestenes `Cl(1, d)` Chiral Volume Phase Selection `d ≡ 3 (mod 4)`)**:
+    Across ALL spatial dimensions `d : Nat`, the oriented `(1 + d)`-spacetime volume pseudoscalar
+    `I_d = γ₀ γ₁ ⋯ γ_d ∈ Cl(1, d)` simultaneously satisfies elliptic phase `I_d² = -1` AND vector
+    anticommutation `{γ_μ, I_d} = 0` **if and only if `d % 4 = 3`** (`d ∈ {3, 7, 11, ...}`). -/
+theorem theorem8C_sta_chiral_volume_phase_mod4 (d : Nat) :
+    (cl1dSquareIsMinusOne d ∧ cl1dAnticommutesWithVectors d) ↔ d % 4 = 3 := by
+  unfold cl1dSquareIsMinusOne cl1dAnticommutesWithVectors cl1dMinusCount
+  have hMod4 : d % 4 < 4 := Nat.mod_lt d (by decide)
+  have hDiv4 : 4 * (d / 4) + d % 4 = d := Nat.div_add_mod d 4
+  let q := d / 4
+  have hCases : d % 4 = 0 ∨ d % 4 = 1 ∨ d % 4 = 2 ∨ d % 4 = 3 := by omega
+  cases hCases with
+  | inl hr0 =>
+      have hd : d = 4 * q := by omega
+      rw [hd]
+      constructor
+      · rintro ⟨_, hOdd⟩; omega
+      · intro h3; omega
+  | inr hRest1 =>
+      cases hRest1 with
+      | inl hr1 =>
+          have hd : d = 4 * q + 1 := by omega
+          have hProd : (4 * q + 1) * (4 * q + 1 + 1) = 2 * ((4 * q + 1) * (2 * q + 1)) := by
+            have hStep : 4 * q + 1 + 1 = 2 * (2 * q + 1) := by omega
+            rw [hStep]
+            simp only [Nat.mul_assoc, Nat.mul_comm]
+          have hHalf : ((4 * q + 1) * (4 * q + 1 + 1)) / 2 = (4 * q + 1) * (2 * q + 1) := by
+            rw [hProd]
+            exact Nat.mul_div_cancel_left _ (by decide : 0 < 2)
+          have hExpand : (4 * q + 1) * (2 * q + 1) + (4 * q + 1) =
+              2 * ((4 * q + 1) * (q + 1)) := by
+            have hFactor : (4 * q + 1) * (2 * q + 1) + (4 * q + 1) * 1 =
+                (4 * q + 1) * (2 * q + 1 + 1) := (Nat.mul_add (4 * q + 1) (2 * q + 1) 1).symm
+            rw [Nat.mul_one] at hFactor
+            have hStep2 : 2 * q + 1 + 1 = 2 * (q + 1) := by omega
+            rw [hFactor, hStep2]
+            simp only [Nat.mul_assoc, Nat.mul_comm]
+          rw [hd, hHalf, hExpand]
+          constructor
+          · rintro ⟨hSq, _⟩; omega
+          · intro h3; omega
+      | inr hRest2 =>
+          cases hRest2 with
+          | inl hr2 =>
+              have hd : d = 4 * q + 2 := by omega
+              rw [hd]
+              constructor
+              · rintro ⟨_, hOdd⟩; omega
+              · intro h3; omega
+          | inr hr3 =>
+              have hd : d = 4 * q + 3 := by omega
+              have hProd : (4 * q + 3) * (4 * q + 3 + 1) = 2 * ((4 * q + 3) * (2 * q + 2)) := by
+                have hStep : 4 * q + 3 + 1 = 2 * (2 * q + 2) := by omega
+                rw [hStep]
+                simp only [Nat.mul_assoc, Nat.mul_comm]
+              have hHalf : ((4 * q + 3) * (4 * q + 3 + 1)) / 2 = (4 * q + 3) * (2 * q + 2) := by
+                rw [hProd]
+                exact Nat.mul_div_cancel_left _ (by decide : 0 < 2)
+              have hEvenPart : (4 * q + 3) * (2 * q + 2) = 2 * ((4 * q + 3) * (q + 1)) := by
+                have hStep2 : 2 * q + 2 = 2 * (q + 1) := by omega
+                rw [hStep2]
+                simp only [Nat.mul_assoc, Nat.mul_comm]
+              rw [hd, hHalf, hEvenPart]
+              constructor
+              · intro _; omega
+              · intro _
+                refine ⟨by omega, by omega⟩
+
+/-- **Theorem 8D (Conditional `(1, 3)` Uniqueness Pincer)**:
+    For any spatial hypothesis dimension `d ≥ 1` and unnormalized cone spacetime dimension
+    `D = d + 1` (while bare TOI inference itself admits `(1, d)` for every `d ≥ 1` by Theorem 2B):
+    1. Propagating transverse-traceless Weyl modes `(D (D - 3) > 0)` and positive embedded
+       Hellinger deficit `(d (d - 2) > 0)` both turn on iff `3 ≤ d` (`4 ≤ D`).
+    2. Pairing `3 ≤ d` with Lovelock / UV quadratic-curvature criticality `D ≤ 4` uniquely selects
+       `d = 3 ∧ D = 4`.
+    3. Requiring `ometric.pdf`'s Hellinger minimax exponent `2D / (D + 4)` to be an integer
+       uniquely selects `d = 3 ∧ D = 4`.
+    4. Intersecting chiral `STA` volume phase (`I_d² = -1 ∧ {γ_μ, I_d} = 0`) with `D ≤ 7`
+       (and thus a fortiori with either `D ≤ 4` or `2D / (D + 4) ∈ ℤ`) uniquely selects `d = 3 ∧ D = 4`. -/
+theorem theorem8D_conditional_1_plus_3_uniqueness_pincer (d : Nat) (hd : 1 ≤ d) :
+    let D := d + 1
+    let dInt := Int.ofNat d
+    ((0 < D * (D - 3)) ↔ 3 ≤ d) ∧
+    ((0 < dInt * (dInt - 2) ∧ D ≤ 4) ↔ (d = 3 ∧ D = 4)) ∧
+    ((∃ k : Nat, 2 * D = k * (D + 4)) ↔ (d = 3 ∧ D = 4)) ∧
+    ((cl1dSquareIsMinusOne d ∧ cl1dAnticommutesWithVectors d ∧ D ≤ 7) ↔ (d = 3 ∧ D = 4)) := by
+  dsimp only
+  have hdInt : (1 : Int) ≤ Int.ofNat d := Int.ofNat_le.mpr hd
+  have h8A := (theorem8A_ometric_hellinger_exponent_unique_D4 (d + 1) (by omega)).1
+  have h8B := (theorem8B_embedded_hellinger_deficit_sign (Int.ofNat d) hdInt).2.2
+  have h8C := theorem8C_sta_chiral_volume_phase_mod4 d
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · constructor
+    · intro hWeyl
+      by_cases h3 : 3 ≤ d
+      · exact h3
+      · have h12 : d = 1 ∨ d = 2 := by omega
+        cases h12 with
+        | inl h1 => subst h1; omega
+        | inr h2 => subst h2; omega
+    · intro h3
+      exact Nat.mul_pos (by omega) (by omega)
+  · constructor
+    · rintro ⟨hHel, hLe4⟩
+      have h3 : (3 : Int) ≤ Int.ofNat d := h8B.mp hHel
+      have h3Nat : 3 ≤ d := Int.ofNat_le.mp h3
+      omega
+    · rintro ⟨rfl, _⟩
+      exact ⟨by decide, by decide⟩
+  · constructor
+    · intro hOm
+      have hD4 : d + 1 = 4 := h8A.mp hOm
+      omega
+    · rintro ⟨rfl, _⟩
+      exact h8A.mpr rfl
+  · constructor
+    · rintro ⟨hSq, hAnti, hLe7⟩
+      have hMod : d % 4 = 3 := h8C.mp ⟨hSq, hAnti⟩
+      omega
+    · rintro ⟨rfl, _⟩
+      have h3 := h8C.mpr (by decide : 3 % 4 = 3)
+      exact ⟨h3.1, h3.2, by decide⟩
+
 end SpacetimeFromIgnorance
 
 /-! ## Kernel Axiom Audit: Verify Zero `sorryAx` and Zero Custom Axioms -/
@@ -1058,3 +1250,7 @@ end SpacetimeFromIgnorance
 #print axioms SpacetimeFromIgnorance.theorem6B_hellinger_gauss_theorema_egregium_cancellation
 #print axioms SpacetimeFromIgnorance.theorem6C_jacobson_horizon_area_variation_sign
 #print axioms SpacetimeFromIgnorance.theorem7_perelman_unnormalized_measure_vs_conformal_sign
+#print axioms SpacetimeFromIgnorance.theorem8A_ometric_hellinger_exponent_unique_D4
+#print axioms SpacetimeFromIgnorance.theorem8B_embedded_hellinger_deficit_sign
+#print axioms SpacetimeFromIgnorance.theorem8C_sta_chiral_volume_phase_mod4
+#print axioms SpacetimeFromIgnorance.theorem8D_conditional_1_plus_3_uniqueness_pincer

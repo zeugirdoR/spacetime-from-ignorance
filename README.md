@@ -26,15 +26,27 @@ This repository contains the complete co-authored manuscript, standalone **Lean 
 5. **On-Shell Escort Cancellation & The Einstein–Hilbert Action (`Theorems 5.1` & `5.2`, Lean `theorem5A`–`6C`, `theorem7`)**:
    - Minimizing the Escort Ignorance Action $\mathcal{A}'(x_0, \eta; g)$ in $\tilde{\mathcal{P}}(\Omega)$ cancels all escort powers identically on-shell, leaving $\frac{1}{1-\nu}\bigl(\mathrm{Vol}_g(\Omega) - t_\nu(x_0; g)\bigr)$.
    - Expanding the local surviving Droplet mass $t_\nu(x_0; g)$ at horizon radius $r_H = \sqrt{2/(\beta\nu)}$ yields the **Einstein–Hilbert integrand** $R(x_0)\sqrt{g(x_0)}$ at order $O(r_H^2)$ both intrinsically ($-\frac{1}{60}R\,r_H^2$ at $d = 4, \nu = \tfrac{1}{2}$) and on embedded Hellinger statistical submanifolds via Gauss's *Theorema Egregium* (verified on spheres $S^d$ and the non-umbilic Clifford torus $S^1(\sqrt{2}) \times S^1(\sqrt{2}) \subset \mathcal{S}_2$), alongside Lorentzian geodesic-ball horizon variations and Perelman's fixed-measure regularization.
+6. **Conditional `1 + 3` Dimension Pincer (`Theorem 6.1`, Lean `theorem8A`–`8D`, integrating `ometric.pdf` / `arXiv:physics/0010063`)**:
+   - **What is NOT claimed**: Bare Theory of Ignorance (TOI) inference does *not* restrict $d$—`Theorem 3.1` holds for every integer $d \ge 1$.
+   - **What IS proved**: Requiring an unnormalized $(1, d)$ TOI cone ($D = d + 1$) to simultaneously support (i) attractive embedded Hellinger sub-sphere curvature $R - d^2/8 = d(d-2)/8 > 0$ and propagating Weyl vacuum tides $D(D-3)/2 > 0$ ($d \ge 3$), (ii) analytic integer-exponent Hellinger minimax recovery $\frac{2D}{D+4} \in \mathbb{Z}$ (`ometric.pdf` Eq. 53) or second-order Lovelock/UV criticality ($D \le 4$), and (iii) chiral elliptic $\mathrm{STA}$ volume phase $I_d^2 = -1 \land \{\gamma_\mu, I_d\} = 0$ ($d \equiv 3 \pmod 4$) **uniquely selects $(d, D) = (3, 4)$**.
+
+---
+
+## Open Invitation to Human & Machine Auditors
+
+This work bridges measure theory, information geometry, nonparametric statistics, Clifford algebra, and General Relativity. We explicitly invite independent mathematicians, physicists, statisticians, and AI verification/red-team agents to inspect:
+- **Exact Bare-Kernel Proofs**: `lean/SpacetimeFromIgnorance.lean` (`1,256` lines, `18` theorems, `Init` only—no Mathlib, no custom axioms, `0 sorry`).
+- **Symbolic & Quadrature Checks**: `scripts/verify_paper_numerics.py` and `scripts/run_simmy_lean_suite.py` (`296.0 -> 100.0` MDL across `9` symbolic identities, `0` SymPy residuals).
+- **Anti-Kool-Aid Audit**: See Sections 6 and 8 of `paper/Spacetime_From_Ignorance.pdf` for the exact line separating proven theorems from physical bridge postulates (symplectic quantum phase dynamics, Level-3 metric variation on infinite-dimensional $\mathcal{X}$, Jacobson's entanglement postulates, $\Lambda_{\mathrm{eff}} \sim r_H^{-2}$, and the conditional hypotheses behind `1 + 3`).
 
 ---
 
 ## Repository Layout
 
-- `paper/Spacetime_From_Ignorance.pdf` & `paper/Spacetime_From_Ignorance.tex` — Co-authored manuscript + vector figures.
-- `lean/SpacetimeFromIgnorance.lean` — Standalone Lean 4.36.0 bare-kernel formalization (`1,060` lines, `14` theorems, `0 sorry`, `0` external imports).
+- `paper/Spacetime_From_Ignorance.pdf` & `paper/Spacetime_From_Ignorance.tex` — 19-page co-authored manuscript + vector figures.
+- `lean/SpacetimeFromIgnorance.lean` — Standalone Lean 4.36.0 bare-kernel formalization (`1,256` lines, `18` theorems, `0 sorry`, `0` external imports).
 - `scripts/verify_paper_numerics.py` — Complete SymPy tensor/curvature & high-precision quadrature verification suite.
-- `scripts/run_simmy_lean_suite.py` & `scripts/simmy_compression_report.json` — `Simmy` MDL algebraic compression (`281.0 -> 91.0` MDL, `3.09x`) + Lean axiom audit.
+- `scripts/run_simmy_lean_suite.py` & `scripts/simmy_compression_report.json` — `Simmy` MDL algebraic compression (`296.0 -> 100.0` MDL, `2.96x`) + Lean axiom audit.
 - `portal/index.html` & `portal/DEPLOY_OMEGA0.md` — Static KaTeX + Interactive Canvas portal for `https://omega0.xyz/`.
 - `verify_all.sh` — One-command end-to-end verification script.
 
