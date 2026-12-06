@@ -1,0 +1,47 @@
+# There Is No Time, Only Uncertainty (`spacetime-from-ignorance`)
+
+**Emergent Lorentzian Spacetime, Static Causal Horizons, and the Hilbert Action from Unnormalized Bounded Ignorance**
+
+**Authors:** Carlos C. Rodríguez (`crod569@gmail.com`, [omega0.xyz](https://omega0.xyz)) & Antigravity (Google DeepMind)  
+**Date:** December 2026
+
+---
+
+## Overview
+
+This repository contains the complete co-authored manuscript, standalone **Lean 4.36.0** bare-kernel proofs (`Init` only, `0` external dependencies, `0` custom axioms, `0` `sorry`), **`Simmy`** Minimum Description Length (MDL) algebraic compressions, symbolic/quadrature verification scripts, and the static **`omega0.xyz`** interactive research portal.
+
+### Core Mathematical Results Certified Here
+
+1. **Hellinger–Neveu–Zhu–Rohwer Cone & Hestenes `STA` Volume Phase (`Theorem 2.1`, Lean `theorem1A` & `theorem1B`)**:
+   - Orthogonal cone decomposition of $I_{1/2}$ on unnormalized finite measures $\tilde{\mu} = t\,p_\theta \in \tilde{\mathcal{P}}(\mathcal{X})$, with $ds^2_{\tilde{\mathcal{P}}} = \|d\psi\|_{L_2}^2 = 2\,I_{1/2}(\tilde{\mu} : \tilde{\mu}+d\tilde{\mu}) = dt^2/t + t\,ds^2_{\mathrm{Info}}(\theta)$.
+   - Exact $16$-component associative Hestenes Space-Time Algebra $\mathrm{STA} = \mathcal{C}\ell(1, 3)$ proof (`4,096`-triple Clifford cocycle associativity, generator squares & anticommutators) that the unit $4$-volume pseudoscalar $I = \gamma_0\gamma_1\gamma_2\gamma_3$ satisfies $I^2 = -1$, anticommutes with spacetime basis vectors, and commutes with every $8$-parameter even spinor $\psi \in \mathcal{C}\ell^+(1, 3)$.
+2. **Universal `(1, d)` Emergent Lightcone & No-Go Boundaries (`Theorem 3.1`, Lean `theorem2A`–`2C`)**:
+   - Exact covariant Lorentzian Sylvester signature $(1, d)$ and causal speed $c_\nu = \sqrt{(1-\nu)/\nu}$ ($c_{1/2} = 1$) of $F_\nu(t, \theta) = \nu(t\,N(\theta))^{1/\nu}$ on any locally concave survival basin $K_N(\theta) := -\nabla^2_\theta N(\theta) \succ 0$ for all $0 < \nu < 1$, paired with three sharp Riemannian / premature-normalization no-go theorems.
+3. **Static Causal Horizon Deformation — "Little Equation #1" (`Theorem 4.1`, Lean `theorem3A` & `theorem3B`)**:
+   - Conditioning on an Empirical Bayes observation $\bar{q}_{\mathrm{obs}} \in \tilde{\mathcal{P}}(\mathcal{X})$ decomposes discrepancy via the three-point Generalized Cosine Law (whose second-order remainder on curved models recovers the Efron–Amari extrinsic statistical curvature), extinguishes falsified models whenever $\beta\nu\mathcal{E}_{\mathrm{approx}} \ge \pi_0^\nu$, and deforms the $\nu = \tfrac{1}{2}$ cone into the $(d+1)$-dimensional static horizon metric:
+     $$ds^2 = \bigl(1 - 2\Phi_{\mathrm{obs}}(\theta)\bigr)\,d\tau^2 - \frac{12\,(d\Phi_{\mathrm{obs}})^2}{1 - 2\Phi_{\mathrm{obs}}(\theta)} - \frac{\beta}{2}\,d\theta^\top H_{\mathrm{obs}}(\theta)\,d\theta.$$
+4. **`(1, 3)` Cone Gauss–Codazzi Identity & Milne Vacuum — "Little Equation #2" (`Theorem 4.2`, Lean `theorem4`)**:
+   - Proves $G^{(4)}_{\tilde{t}\tilde{t}} = \frac{{}^{(3)}\!R(\gamma) + 6}{2\tilde{t}^2}$ and $G^{(4)}_{ij} = {}^{(3)}\!G_{ij}(\gamma) - \gamma_{ij}$, establishing that $K = -1$ hyperbolic pseudospheres $\mathbb{H}^3$ inside the location-scale hypothesis space of `arXiv:physics/9808009` satisfy $G^{(4)}_{\mu\nu} \equiv 0$ identically.
+5. **On-Shell Escort Cancellation & The Einstein–Hilbert Action (`Theorems 5.1` & `5.2`, Lean `theorem5A`–`6C`, `theorem7`)**:
+   - Minimizing the Escort Ignorance Action $\mathcal{A}'(x_0, \eta; g)$ in $\tilde{\mathcal{P}}(\Omega)$ cancels all escort powers identically on-shell, leaving $\frac{1}{1-\nu}\bigl(\mathrm{Vol}_g(\Omega) - t_\nu(x_0; g)\bigr)$.
+   - Expanding the local surviving Droplet mass $t_\nu(x_0; g)$ at horizon radius $r_H = \sqrt{2/(\beta\nu)}$ yields the **Einstein–Hilbert integrand** $R(x_0)\sqrt{g(x_0)}$ at order $O(r_H^2)$ both intrinsically ($-\frac{1}{60}R\,r_H^2$ at $d = 4, \nu = \tfrac{1}{2}$) and on embedded Hellinger statistical submanifolds via Gauss's *Theorema Egregium* (verified on spheres $S^d$ and the non-umbilic Clifford torus $S^1(\sqrt{2}) \times S^1(\sqrt{2}) \subset \mathcal{S}_2$), alongside Lorentzian geodesic-ball horizon variations and Perelman's fixed-measure regularization.
+
+---
+
+## Repository Layout
+
+- `paper/Spacetime_From_Ignorance.pdf` & `paper/Spacetime_From_Ignorance.tex` — Co-authored manuscript + vector figures.
+- `lean/SpacetimeFromIgnorance.lean` — Standalone Lean 4.36.0 bare-kernel formalization (`1,060` lines, `14` theorems, `0 sorry`, `0` external imports).
+- `scripts/verify_paper_numerics.py` — Complete SymPy tensor/curvature & high-precision quadrature verification suite.
+- `scripts/run_simmy_lean_suite.py` & `scripts/simmy_compression_report.json` — `Simmy` MDL algebraic compression (`281.0 -> 91.0` MDL, `3.09x`) + Lean axiom audit.
+- `portal/index.html` & `portal/DEPLOY_OMEGA0.md` — Static KaTeX + Interactive Canvas portal for `https://omega0.xyz/`.
+- `verify_all.sh` — One-command end-to-end verification script.
+
+---
+
+## Quick Verification
+
+```bash
+./verify_all.sh
+```

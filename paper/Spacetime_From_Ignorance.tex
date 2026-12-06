@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Ptilde}{\tilde{\mathcal{P}}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Info}{\mathrm{Info}}
+\newcommand{\obs}{\mathrm{obs}}
+\newcommand{\approxerr}{\mathcal{E}_{\mathrm{approx}}}
+
+\setlength{\parskip}{0.32em}
+\linespread{1.05}
+
+\title{There Is No Time, Only Uncertainty:\\[0.35em]
+\large Emergent Lorentzian Spacetime, Static Causal Horizons,\\
+and the Hilbert Action from Unnormalized Bounded Ignorance}
+
+\author{
+  Carlos C.\ Rodr\'iguez\thanks{\texttt{crod569@gmail.com}, \url{https://omega0.xyz}.}
+  \and
+  Antigravity\thanks{Google DeepMind.}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a statistical model $\Mcal = \{p_\theta : \theta \in \Theta\}$ confronts reality, three habits of textbook probability hide the geometry of what is happening: normalizing total plausibility mass to $t \equiv 1$ at every step, assuming the data-generating truth belongs to $\Mcal$, and taking expectations linearly in the Shannon--Gibbs limit ($\nu \to 0$) where exponential tails never vanish. Building on the Hellinger--Neveu--Zhu--Rohwer cone $\Ptilde(\Xcal)$ of \emph{unnormalized finite measures}~\cite{hellinger1909,neveu1965,zhu1998}, Jaynes's Maximum Entropy principle~\cite{jaynes1957}, Robbins's Empirical Bayes framework~\cite{robbins1964}, Hestenes's Space-Time Algebra~\cite{hestenes1966}, and the bounded-surprise escort action of \emph{The Theory of Ignorance: The Droplet}~\cite{rodriguez2003,rodriguez2026}, we walk step-by-step through the exact differential geometry that emerges when measures remain unnormalized until a terminal decision is required.
+
+First, retaining the positive mass scale $t > 0$ alongside $\theta \in \Theta$ endows the Droplet partition functional $F_\nu(t,\theta) = \nu\bigl(t\,N(\theta)\bigr)^{1/\nu}$ ($0 < \nu < 1$) on any locally concave survival basin $K_N(\theta) := -\nabla^2_\theta N(\theta) \succ 0$ with universal Lorentzian signature $(1, d)$ and causal speed $c_\nu = \sqrt{(1-\nu)/\nu}$ ($c_{1/2} = 1$), whereas Shannon--Gibbs ($\nu \to 0, c_0 = \infty$) and additively decoupled power potentials remain strictly Riemannian $(d+1, 0)$, and premature normalization ($\delta t = 0$) destroys the clock. Second, conditioning on an Empirical Bayes ideal estimate $\bar{q}_{\obs} \in \Ptilde(\Xcal)$ off the model ($\bar{q}_{\obs} \notin \Mcal$) decomposes total discrepancy via the three-point Generalized Cosine Law---whose second-order remainder on curved models recovers the Efron--Amari extrinsic curvature---and subtracts out-of-model approximation error $\approxerr := \inf_{\theta \in \Theta} I_\delta(p_\theta : \bar{q}_{\obs})$ directly from the prior budget, deforming the self-dual ($\nu = 1/2$) cone into an exact $(d+1)$-dimensional static causal horizon metric
+\[
+  ds^2 \;=\; \bigl(1 - 2\Phi_{\obs}(\theta)\bigr)\,d\tau^2 \;-\; \frac{12\,(d\Phi_{\obs})^2}{1 - 2\Phi_{\obs}(\theta)} \;-\; \frac{\beta}{2}\,d\theta^\top H_{\obs}(\theta)\,d\theta,
+\]
+while Gauss--Codazzi proves that $K = -1$ hyperbolic pseudospheres $\mathbb{H}^3$ inside the location-scale hypothesis space of~\cite{rodriguez1998} satisfy the four-dimensional vacuum Einstein equations $G^{(4)}_{\mu\nu} \equiv 0$ identically. Third, minimizing the Escort Ignorance Action $\Acal'(x_0,\eta; g)$ over $\Ptilde(\Omega)$ cancels all escort powers identically on-shell; expanding the surviving Droplet mass $t_\nu(x_0; g)$ at horizon radius $r_H = \sqrt{2/(\beta\nu)}$ yields the \textbf{Einstein--Hilbert integrand} $R(x_0)\sqrt{g(x_0)}$ at order $O(r_H^2)$ both intrinsically ($-\frac{1}{60}R\,r_H^2$ at $d = 4, \nu = 1/2$) and on embedded Hellinger statistical submanifolds via Gauss's \emph{Theorema Egregium}. Every algebraic, Clifford-algebraic, horizon, Gauss--Codazzi, and variational core identity is certified in Lean~4.36.0's bare \texttt{Init} kernel (\texttt{0 sorry}), compressed via our \texttt{Simmy} Minimum Description Length engine~\cite{rissanen1978}, cross-checked by high-precision quadrature, and paired with an explicit ``Anti-Kool-Aid'' audit separating proven mathematics from open physics.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: Why Premature Normalization Hid the Clock}\label{sec:intro}
+
+Nearly three decades ago, one of us summarized a calculation on the Information Geometry of location-scale families with a deliberately stark aphorism~\cite{rodriguez1998}:
+\begin{quote}
+  \emph{``There is no time, only uncertainty.''}
+\end{quote}
+The calculation behind that sentence was elementary and uncontroversial as mathematics. Endowing the four-dimensional manifold $(\sigma, \theta^1, \theta^2, \theta^3)$ of radially symmetric location-scale densities in $\R^3$ with \textbf{the Information Metric}~\cite{jeffreys1946,amari1985} yields the constant-negative-curvature hyperbolic four-space $ds^2 = (a\,d\sigma^2 + b\,\lVert d\theta\rVert^2)/\sigma^2 \cong \mathbb{H}^4$, whose constant-$\sigma$ slices are flat horospheres and whose geodesic hemispheres $\sqrt{a\sigma^2 + b\lVert\theta - \theta_0\rVert^2} = \mathrm{const}$ form a foliation by three-dimensional constant-negative-curvature pseudospheres $\mathbb{H}^3$ ($K = -1$). What remained speculative in 1998---and unfinished in the 2003 manuscript \emph{A Geometric Theory of Ignorance}~\cite{rodriguez2003}---were three hard structural gaps:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Signature}: \textbf{The Information Metric} on any normalized statistical manifold $\Mcal \subset \mathcal{P}(\Xcal)$ is positive-definite Riemannian, not Lorentzian~\cite{mtw1973}. Where do the minus sign of proper time and a finite causal speed limit $c < \infty$ come from without inserting $\sqrt{-1}$ by hand?
+  \item \textbf{Observation and Horizons}: Reference~\cite{rodriguez1998} conjectured ``inferential black holes''---regions where estimation becomes strictly impossible across a sharp horizon---yet both Jaynes's Maximum Entropy~\cite{jaynes1957} ($\nu \to 0$, exponential tails) and the 2003 linear-expectation ignorant priors~\cite{rodriguez2003} ($0 < \nu < 1$, Student-$t$ tails) remain strictly positive everywhere. Even a catastrophically falsified model never hits zero density.
+  \item \textbf{The Hilbert Action}: Reference~\cite{rodriguez1998} conjectured (Eqs.~32--33 therein) that empty-information hypothesis spaces satisfy $G_{\mu\nu} = 0$ by extremizing the Einstein--Hilbert action $\int R\sqrt{\lvert g\rvert}\,d^4x$, and~\cite{rodriguez2003} noticed at its close (Eq.~180) a striking formal parallel to Perelman's Ricci-flow entropy functional~\cite{perelman2002}. Could the Hilbert integrand $R\sqrt{g}$ descend directly from the Ignorance Action itself, without being imported from General Relativity?
+\end{enumerate}
+
+The purpose of this paper is to walk the reader slowly, honestly, and completely through the resolution of those three mathematical questions---and to state just as plainly what remains open.
+
+Remarkably, the missing key was sitting in plain sight in a measure-theoretic tradition stretching from Hellinger~\cite{hellinger1909} and Neveu~\cite{neveu1965} to Csisz\'ar~\cite{csiszar1975} and Zhu and Rohwer~\cite{zhu1998}: \textbf{do not normalize finite measures prematurely}. A nonzero finite positive measure $\tilde{\mu} \in \Ptilde(\Xcal)$ carries both a normalized direction $p_\theta \in \mathcal{P}(\Xcal)$ ($\int_\Xcal p_\theta = 1$) and a total surviving plausibility mass $t = \tilde{\mu}(\Xcal) > 0$. Normalization ($\tilde{\mu} \mapsto \tilde{\mu}/t$) is required only at the terminal step if an agent must quote Dutch-book betting odds summing to one. During ongoing inference---especially in Robbins's open Empirical Bayes setting~\cite{robbins1964}, where nature's marginal data-generating law need not belong to our parametric model $\Mcal$---discarding $t$ throws away the scalar gauge that records whether $\Mcal$ retains surviving plausibility volume at all.
+
+When we retain $(t, \theta) \in (0, \infty) \times \Theta$ together and replace the linear expectation budget of~\cite{rodriguez2003} with the homogeneous escort expectation of \emph{The Droplet}~\cite{rodriguez2026}, all three pieces lock together:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Lorentzian $(1, d)$ Arena (\S\ref{sec:cone}--\S\ref{sec:lightcone})}: In the Shannon--Gibbs limit ($\nu \to 0$), $-\ln(t\,N(\theta)) = -\ln t - \ln N(\theta)$ separates $t$ and $\theta$ additively, yielding a strictly Riemannian $(d+1, 0)$ Hessian and infinite speed $c_0 = \infty$. For any bounded-surprise Droplet ($0 < \nu < 1$), $F_\nu(t,\theta) = \nu\bigl(t\,N(\theta)\bigr)^{1/\nu}$ couples $t$ and $N(\theta)$ multiplicatively, splitting its covariant Hessian on any locally concave basin $K_N(\theta) := -\nabla^2_\theta N(\theta) \succ 0$ into signature $(1, d)$ with causal speed $c_\nu = \sqrt{(1-\nu)/\nu}$ equal to $1$ at the self-dual Hellinger--Born point $\nu = \tfrac{1}{2}$.
+  \item \textbf{Observation as Horizon Deformation (\S\ref{sec:observation})}: Conditioning on an Empirical Bayes ideal estimate $\bar{q}_{\obs} \in \Ptilde(\Xcal)$~\cite{robbins1964,zhu1998} subtracts both out-of-model approximation error $\approxerr = \inf_{\theta\in\Theta} I_\delta(p_\theta : \bar{q}_{\obs})$ and in-model discrepancy from the prior budget, carving a $(d+1)$-dimensional static causal horizon around $\hat{\theta}$ (``Little Equation~\#1'', Theorem~\ref{thm:horizon}) and extinguishing the entire model whenever $\beta\nu\,\approxerr \ge \pi_0^\nu$. Simultaneously, Gauss--Codazzi on the $(1, 3)$ cone (``Little Equation~\#2'', Theorem~\ref{thm:cone-gr}) proves that any $K = -1$ hyperbolic pseudosphere $\mathbb{H}^3$ has $G^{(4)}_{\mu\nu} \equiv 0$ identically.
+  \item \textbf{The Hilbert Action from Droplet Volume Deficit (\S\ref{sec:hilbert})}: Evaluating the Escort Ignorance Action $\Acal'(x_0,\eta; g)$ at its exact minimizer $\eta^* \in \Ptilde(\Omega)$ cancels all escort powers identically, leaving an on-shell action linear in the local surviving Droplet mass $t_\nu(x_0; g)$ (Theorem~\ref{thm:onshell}). Expanding $t_\nu(x_0; g)$ in Riemann normal coordinates around $x_0$ at horizon radius $r_H = \sqrt{2/(\beta\nu)}$ yields $-\frac{\nu\,r_H^2}{6(d\nu + 2\nu + 2)}R(x_0)$ intrinsically---and on embedded Hellinger statistical submanifolds $\Mcal \hookrightarrow \mathcal{S}_2 \subset L_2(\Xcal)$, Gauss's \emph{Theorema Egregium} cancels the trace-free second fundamental form $\mathring{\mathrm{II}}$ completely (Theorem~\ref{thm:hilbert}).
+\end{itemize}
+
+\paragraph{Conventions and Anti-Kool-Aid Pledge.}
+Throughout Lorentzian sections we adopt signature $(+, -, \dots, -)$ and the standard Riemann/Ricci convention $R^\rho{}_{\sigma\mu\nu} = \partial_\mu\Gamma^\rho_{\nu\sigma} - \partial_\nu\Gamma^\rho_{\mu\sigma} + \Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma} - \Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}$, $R_{\sigma\nu} = R^\rho{}_{\sigma\rho\nu}$~\cite{mtw1973}, under which a Riemannian sphere $S^d$ has $R > 0$, hyperbolic $3$-space $\mathbb{H}^3$ of sectional curvature $K = -1$ has ${}^{(3)}\!R_{ij} = -2\gamma_{ij}$ and ${}^{(3)}\!R = -6$, and the four-dimensional Lorentzian Einstein--Hilbert action with cosmological constant $\Lambda$ reads $S_{\mathrm{L}}[g] = -\frac{1}{16\pi G}\int (R^{(4)} + 2\Lambda)\sqrt{-g}\,d^4x$, whose variation yields $G^{(4)}_{\mu\nu} - \Lambda g_{\mu\nu} = 8\pi G\,T_{\mu\nu}$. Whenever differential geometry produces equations shared with relativity and quantum theory, it is dangerously easy to overclaim. Throughout this paper---and systematically in \S\ref{sec:antikoolaid}---we draw a hard bright line between \textbf{exact theorems of inference geometry} (whose algebraic cores are verified in Lean~4.36.0's bare kernel with \texttt{0 sorry}; see \S\ref{sec:lean-simmy}) and \textbf{physical postulates or open problems}. In particular, our $(1, d)$ lightcone holds for \emph{any} parameter dimension $d \ge 1$ (it does not derive $d = 3$); real Hellinger survival amplitudes do not automatically evolve by unitary Schr\"odinger phases without an independent symplectic phase-conservation principle of the kind analyzed in Caticha's Entropic Dynamics~\cite{caticha2011}; and promoting a fixed statistical manifold $(\Omega, g)$ to a dynamically varied geometry requires explicit attention to infinite-dimensional sample-space embeddings, Perelman's fixed-measure resolution of conformal unboundedness~\cite{ghp1978,perelman2002}, and Sakharov's induced cosmological constant scale $\Lambda_{\mathrm{eff}} \sim r_H^{-2}$~\cite{sakharov1967}.
+
+% ============================================================================
+\section{The Hellinger--Neveu--Zhu--Rohwer Cone and Volume Phase}\label{sec:cone}
+
+Let $\Xcal$ be a measurable sample space, $\mathcal{P}(\Xcal)$ the space of normalized probability measures on $\Xcal$, and $\Ptilde(\Xcal) = \{\tilde{\mu} = t\,p : t > 0,\, p \in \mathcal{P}(\Xcal)\} \cup \{0\}$ the convex cone of finite positive measures. Following Hellinger~\cite{hellinger1909}, Neveu's intrinsic Banach spaces $L_{1/\delta}(\Xcal)$ of fractional measure powers $l_\delta(\tilde{\mu}) = \tilde{\mu}^\delta / \delta$~\cite{neveu1965}, Csisz\'ar's $f$-divergences~\cite{csiszar1975}, and Zhu and Rohwer's formulation of Bayesian decision theory on $\Ptilde(\Xcal)$~\cite{zhu1998}, the canonical sufficient-invariant divergence between any $\tilde{p}, \tilde{q} \in \Ptilde(\Xcal)$ is the $\delta$-deviation ($0 < \delta < 1$):
+\begin{equation}\label{eq:I-delta}
+  I_\delta(\tilde{p} : \tilde{q}) \;=\; \frac{1}{\delta(1-\delta)}\int_\Xcal \Bigl[\delta\,\tilde{p} + (1-\delta)\,\tilde{q} - \tilde{p}^\delta \tilde{q}^{1-\delta}\Bigr],
+\end{equation}
+where $\int_\Xcal \tilde{p}^\delta \tilde{q}^{1-\delta} := \int_\Xcal \bigl(\frac{d\tilde{p}}{d\mu}\bigr)^\delta \bigl(\frac{d\tilde{q}}{d\mu}\bigr)^{1-\delta} d\mu$ is evaluated with respect to any dominating finite measure $\mu \in \Ptilde(\Xcal)$ (for example $\mu = \tilde{p} + \tilde{q}$); homogeneity of degree~$1$ makes~\eqref{eq:I-delta} strictly independent of the choice of $\mu$~\cite{neveu1965}. Its endpoint limits $\delta \to 0^+, 1^-$ recover the dual generalized Kullback--Leibler deviations on $\Ptilde(\Xcal)$.
+
+The unique self-dual exponent satisfying $I_\delta(\tilde{p} : \tilde{q}) = I_{1-\delta}(\tilde{q} : \tilde{p})$ is $\delta = \tfrac{1}{2}$, where $L_{1/\delta}(\Xcal) = L_2(\Xcal)$ is a Hilbert space. Mapping $\tilde{\mu} = t\,p_\theta \in \Ptilde(\Xcal)$ to its root-measure coordinate $\psi_{\tilde{\mu}} = 2\sqrt{\tilde{\mu}} = 2\sqrt{t}\sqrt{p_\theta} \in L_2(\Xcal)$ gives
+\begin{equation}\label{eq:hellinger-hilbert}
+  I_{1/2}(\tilde{p} : \tilde{q}) \;=\; 2\int_\Xcal \bigl(\sqrt{\tilde{p}} - \sqrt{\tilde{q}}\bigr)^2 \;=\; \frac{1}{2}\,\lVert \psi_{\tilde{p}} - \psi_{\tilde{q}}\rVert_{L_2}^2.
+\end{equation}
+
+\begin{theorem}[Cone Split and Volume Phase; Lean \texttt{theorem1A}, \texttt{1B}]\label{thm:cone-sta}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Hellinger Cone Decomposition}: For any two finite measures $\tilde{\mu}_1 = a_1^2 p_1$ and $\tilde{\mu}_2 = a_2^2 p_2$ ($a_k = \sqrt{t_k} \ge 0$, $\int_\Xcal p_k = 1$), the self-dual separation splits orthogonally into radial mass difference and normalized model separation:
+  \begin{gather}\label{eq:cone-split}
+    I_{1/2}(a_1^2 p_1 : a_2^2 p_2) \;=\; 2\,(a_1 - a_2)^2 \;+\; a_1 a_2\,I_{1/2}(p_1 : p_2), \\[0.25em]
+    ds^2_{\Ptilde} \;:=\; \lVert d\psi\rVert_{L_2}^2 \;=\; 2\,I_{1/2}(\tilde{\mu} : \tilde{\mu}+d\tilde{\mu}) \;=\; \frac{dt^2}{t} \;+\; t\,ds^2_{\Info}(\theta),\nonumber
+  \end{gather}
+  where $ds^2_{\Info}(\theta) = G_{ij}(\theta)\,d\theta^i d\theta^j$ with $G_{ij}(\theta) = 4\int_\Xcal (\partial_i\sqrt{p_\theta})(\partial_j\sqrt{p_\theta})$ is \textbf{the Information Metric}~\cite{jeffreys1946,amari1985}.
+  \item \textbf{Hestenes Space-Time Algebra Volume Phase}: In the real $16$-dimensional associative Space-Time Algebra $\mathrm{STA} = \mathcal{C}\ell(1,3)$~\cite{hestenes1966,hestenes1984} generated by $\{\gamma_0,\gamma_1,\gamma_2,\gamma_3\}$ with $\gamma_0^2 = +1$, $\gamma_1^2 = \gamma_2^2 = \gamma_3^2 = -1$, and $\gamma_\mu\gamma_\nu + \gamma_\nu\gamma_\mu = 0$ ($\mu \neq \nu$), the oriented unit $4$-volume pseudoscalar $I = \gamma_0\gamma_1\gamma_2\gamma_3$ satisfies
+  \begin{equation}\label{eq:sta-laws}
+    I^2 \;=\; -1, \qquad \gamma_\mu I + I\gamma_\mu \;=\; 0 \;\;(\mu = 0,1,2,3), \qquad \psi\,I \;=\; I\,\psi \quad \forall\,\psi \in \mathcal{C}\ell^+(1,3).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), expanding $2(a_1 u_1 - a_2 u_2)^2 = (a_1 - a_2)^2(u_1^2 + u_2^2) + (a_1^2 - a_2^2)(u_1^2 - u_2^2) + 2a_1 a_2(u_1 - u_2)^2$ for $u_k = \sqrt{p_k}$ and integrating over $\Xcal$ with $\int_\Xcal u_1^2 = \int_\Xcal u_2^2 = 1$ kills the middle term identically and yields the first equality in~\eqref{eq:cone-split}; setting $a_2 = a_1 + da$ ($a_1 = \sqrt{t}$, $da = dt/(2\sqrt{t})$) and $p_2 = p_{\theta + d\theta}$ gives $\lVert d\psi\rVert_{L_2}^2 = 2\,I_{1/2}(\tilde{\mu} : \tilde{\mu}+d\tilde{\mu}) = 4\,da^2 + 4a^2\int_\Xcal (d\sqrt{p_\theta})^2 = dt^2/t + t\,ds^2_{\Info}(\theta)$. For~(b), $I^2 = (\gamma_0\gamma_1\gamma_2\gamma_3)(\gamma_0\gamma_1\gamma_2\gamma_3) = (-1)^6 \gamma_0^2\gamma_1^2\gamma_2^2\gamma_3^2 = -1$; each $\gamma_\mu$ undergoes three anticommuting swaps past the remaining three orthogonal generators in $I$, giving $\gamma_\mu I = -I\gamma_\mu$; hence every product of an even number of vectors (every spinor $\psi \in \mathcal{C}\ell^+(1,3)$) commutes with $I$. Certified in Lean~4 (\texttt{theorem1A} for arbitrary sample size $n$, and \texttt{theorem1B} verifying $2$-cocycle Clifford associativity across all $16^3 = 4{,}096$ basis triples, all generator squares and anticommutators, and $8$-parameter spinor commutation).
+\end{proof}
+
+\begin{remark}[Real Cone Metric vs.\ Quantum Phase---Dotting Every $i$]\label{rem:phase}
+Look carefully at~\eqref{eq:cone-split}: the raw Hellinger metric $ds^2_{\Ptilde} = dt^2/t + t\,ds^2_{\Info}$ on $\Ptilde(\Xcal)$ is still \emph{Riemannian} $(+, +, \dots, +)$! Keeping $t > 0$ unnormalized supplies the extra arena coordinate $(t, \theta)$, and Hestenes's~\eqref{eq:sta-laws} shows that an oriented volume element $I$ naturally supplies $I^2 = -1$ on even spinors $\Psi = \sqrt{t\,p_\theta}\,e^{I\phi}$~\cite{rodriguez1998unreal} without postulating abstract complex scalars. However, two distinct steps must never be conflated: (i)~the \emph{Lorentzian minus sign} between $dt$ and $d\theta$ emerges purely from bounded-surprise inference via the real Escort Droplet (\S\ref{sec:lightcone}, using no complex numbers at all), whereas (ii)~turning dissipative likelihood updating into conserved unitary phase dynamics ($\partial_t \to I\partial_t$, mapping the heat equation to Schr\"odinger's equation as in Caticha's Entropic Dynamics~\cite{caticha2011}) requires an independent symplectic conservation principle pairing amplitude and phase. Separating those two mechanisms makes both cleaner.
+\end{remark}
+
+% ============================================================================
+\section{The Emergent \texorpdfstring{$(1, d)$}{(1, d)} Lightcone of the Unnormalized Droplet}\label{sec:lightcone}
+
+Why did classical Bayesian inference and Jaynes's Maximum Entropy~\cite{jaynes1957} never see a lightcone on $(t, \theta)$? Let $(\Theta, G_{\Info})$ be a smooth $d$-dimensional hypothesis manifold equipped with Jeffreys's $\mathrm{Diff}(\Theta)$-invariant volume measure $d\Omega_g(\theta) := \sqrt{\det G_{\Info}(\theta)}\,d^d\theta$~\cite{jeffreys1946}. Every absolutely continuous finite plausibility measure $\tilde{\mathrm{H}} \in \Ptilde(\Theta)$ and reference measure $\Pi_0 \in \Ptilde(\Theta)$ is represented by its \emph{weight-$0$ Radon--Nikod\'ym scalar density} $\eta(\theta) := \frac{d\tilde{\mathrm{H}}}{d\Omega_g}(\theta) \ge 0$ and $\pi_0(\theta) := \frac{d\Pi_0}{d\Omega_g}(\theta) > 0$ (with $\pi_0 \equiv 1$ for Jeffreys's invariant volume measure $\Pi_0 = \Omega_g$). Because $\eta$, $\pi_0$, and measurable discrepancy $D(\theta) \ge 0$ are genuine scalars under coordinate transformations of $\Theta$, all fractional powers below are strictly reparameterization-invariant.
+
+Consider the two invariant variational functionals coupling $\eta \in \Ptilde(\Theta)$ to $D(\theta)$ at exponent $0 < \nu < 1$~\cite{rodriguez2003,rodriguez2026}:
+\begin{equation}\label{eq:two-actions}
+  \Acal_{\mathrm{lin}}(\eta) \;=\; \beta\!\int_\Theta D\,\eta\,d\Omega_g + I_{1-\nu}(\eta : \pi_0),
+  \qquad\qquad
+  \Acal'(\eta) \;=\; \frac{\beta}{1-\nu}\!\int_\Theta D\,\eta^{1-\nu}\,d\Omega_g + I_{1-\nu}(\eta : \pi_0).
+\end{equation}
+In the Shannon--Kullback limit $\nu \to 0^+$, $I_{1-\nu}(\eta : \pi_0) \to \int_\Theta \bigl[\eta\ln(\eta/\pi_0) - \eta + \pi_0\bigr]\,d\Omega_g$, so \emph{both} functionals reduce to Jaynes's Maximum Entropy principle~\cite{jaynes1957} with unconstrained unnormalized minimizer $\eta^*_0(\theta) = \pi_0(\theta)e^{-\beta D(\theta)} > 0$. For $0 < \nu < 1$, however, the two couplings split dramatically: minimizing $\Acal_{\mathrm{lin}}$ puts $+\beta\nu D$ in the \emph{denominator}, giving the everywhere-positive Student-$t$ tail $\eta_{\mathrm{tail}}(\theta) = \pi_0(\theta)\,[1 + \beta\nu\,\pi_0(\theta)^{-\nu}D(\theta)]^{-1/\nu} > 0$ of~\cite{rodriguez2003}; whereas minimizing the $(1-\nu)$-escort action $\Acal'$ over $\Ptilde(\Theta)$ moves $\beta\nu D$ into the \emph{numerator} with a minus sign, clipping high-surprise hypotheses cleanly against the cone wall $\eta \ge 0$ with exact equality~\cite{rodriguez2026}:
+\begin{equation}\label{eq:droplet}
+  \eta^*(\theta) \;=\; \bigl[\pi_0(\theta)^\nu - \beta\nu\,D(\theta)\bigr]_+^{1/\nu}, \qquad [u]_+ := \max(u, 0).
+\end{equation}
+As $\nu \to 0^+$, $[1 + \nu(\ln\pi_0 - \beta D)]_+^{1/\nu} \to \pi_0 e^{-\beta D}$ recovers Jaynes's Gibbs exponential; as $\nu \to 1^-$,~\eqref{eq:droplet} hardens monotonically to linear amputation $[\pi_0 - \beta D]_+$.
+
+Now retain an unnormalized cone scale $t > 0$ alongside $\theta \in \Theta$, scaling the survival margin $N(\theta) := \pi_0(\theta)^\nu - \beta\nu\,D(\theta)$ along the cone ray as $\tilde{\eta}_t(\theta) = \bigl[t\,N(\theta)\bigr]_+^{1/\nu}$. Equip $(0, \infty) \times \Theta$ with the product torsion-free connection $\nabla_{t,\theta} := d_t \oplus \nabla_\theta$, where $\nabla_\theta$ is any torsion-free connection on $\Theta$ (canonically, the Levi-Civita connection of $G_{\Info}$). Then for any $C^2$ scalar $f(t,\theta)$, $\nabla^2_{t,\theta}f$ and the survival concavity tensor
+\begin{equation}\label{eq:Fnu}
+  K_N(\theta) \;:=\; -\nabla^2_\theta N(\theta), \qquad\qquad F_\nu(t, \theta) \;:=\; \nu\,\bigl(t\,N(\theta)\bigr)^{1/\nu} \quad (0 < \nu < 1,\; N(\theta) > 0)
+\end{equation}
+are $\mathrm{Diff}(\Theta)$-covariant symmetric $(0, 2)$ tensors everywhere on $(0, \infty) \times \{N > 0\}$, not merely at critical points.
+
+\begin{theorem}[Universal $(1, d)$ Lightcone and Anti-Kool-Aid Boundaries; Lean \texttt{theorem2A}--\texttt{2C}]\label{thm:lightcone}
+Let $d \ge 1$, $0 < \nu = p/q < 1$ ($0 < p < q$ in $\Z$, extending by continuity to all real $\nu \in (0, 1)$), $t > 0$, $N(\theta) > 0$, $dN := \langle d_\theta N(\theta), \delta\theta\rangle$, and assume $N$ is locally strictly concave: $K_N(\theta) := -\nabla^2_\theta N(\theta) \succ 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact Covariant Lorentzian Split}: Multiplying the joint covariant Hessian quadratic form $\nabla^2_{t,\theta}F_\nu[\delta t, \delta\theta]$ by the positive scalar $p(q-p)\bigl(t\,N(\theta)\bigr)^{2 - q/p} / q^2 > 0$ yields at every point $(t,\theta)$ (including away from equilibrium, $d_\theta N \neq 0$):
+  \begin{equation}\label{eq:lightcone-split}
+    \bigl((1-\nu)N\,\delta t + t\,dN\bigr)^2 \;-\; \nu\,t^2\Bigl[(1-\nu)N\,K_N(\theta)[\delta\theta, \delta\theta] + (2-\nu)\,dN^2\Bigr].
+  \end{equation}
+  \item \textbf{Sylvester Signature $(1, d)$ and Causal Speed $c_\nu$}: On $\{N > 0,\, K_N \succ 0\}$, $\nabla^2_{t,\theta} F_\nu$ has exact Lorentzian signature $(1, d)$: strictly positive along the mass-scale ray $(\delta t = 1, \delta\theta = 0)$ and strictly negative on the entire $d$-dimensional simultaneous subspace $d\tau_{\mathrm{clk}} := (1-\nu)N\,\delta t + t\,dN = 0$ for all $\delta\theta \neq 0$. At $dN = 0$, causal perturbations ($\nabla^2_{t,\theta} F_\nu \ge 0$) obey the scale-invariant Epistemic Solvency Speed Limit
+  \begin{equation}\label{eq:speed}
+    \frac{K_N(\theta)[\delta\theta, \delta\theta]}{N(\theta)} \;\le\; c_\nu^2\,\left(\frac{\delta t}{t}\right)^2,
+    \qquad
+    c_\nu^2 \;:=\; \frac{1 - \nu}{\nu},
+  \end{equation}
+  giving unit speed $c_{1/2} = 1$ at self-dual $\nu = \tfrac{1}{2}$, Galilean infinite speed $c_\nu \to \infty$ in Jaynes's Shannon--Gibbs limit $\nu \to 0^+$, and ultralocal freeze $c_1 = 0$ as $\nu \to 1^-$.
+  \item \textbf{Three No-Go Boundaries}: Under the same hypotheses $t > 0, N > 0, K_N \succ 0$: (i)~the Shannon--Gibbs potential $-\ln(t\,N(\theta)) = -\ln t - \ln N(\theta)$ has strictly Riemannian $(d+1, 0)$ Hessian $t^{-2}N^{-2}\bigl(N^2\delta t^2 + t^2 N\,K_N[\delta\theta,\delta\theta] + t^2 dN^2\bigr) > 0$; (ii)~any additively decoupled power-entropy plus fidelity potential $U_{\mathrm{sep}}(t, \theta) = -N(\theta_0)\,t^{1-\nu} + \tfrac{1}{2}t_0^{1-\nu}D(\theta)$ (with $\nabla^2_\theta D = 2K_N$, as well as the unnormalized cone divergence $I_{1-\nu}(t p_\theta : t_0 p_{\theta_0})$ at $(t_0, \theta_0)$) has strictly Riemannian $(d+1, 0)$ Hessian; and (iii)~premature normalization ($\delta t = 0$ at $dN = 0$) reduces~\eqref{eq:lightcone-split} to a purely negative-definite $(0, d)$ form with zero nontrivial causal vectors.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct differentiation gives $\partial^2_t F_\nu = \frac{1-\nu}{\nu}(tN)^{1/\nu-2}N^2$, $\partial_t d_\theta F_\nu = \frac{1}{\nu}(tN)^{1/\nu-2}tN\,d_\theta N$, and $\nabla^2_\theta F_\nu = (tN)^{1/\nu-2}\bigl[\frac{1-\nu}{\nu}t^2(d_\theta N)^2 - t^2 N\,K_N\bigr]$. Writing $A = (q-p)N\,\delta t$, $B = t\,dN$, and $Q = K_N(\theta)[\delta\theta,\delta\theta]$ over $\Z$, expanding $(A + qB)^2 = A^2 + 2qAB + q^2 B^2$ with $(q - p)^2 = q^2 - p(2q - p)$ gives $(q - p)\bigl[(q-p)N^2\delta t^2 + 2qtN\delta t\,dN + (q-p)t^2 dN^2 - pt^2 N Q\bigr] = (A + qB)^2 - pt^2\bigl[(q-p)N Q + (2q - p)dN^2\bigr]$ identically; dividing by $q^2$ yields~\eqref{eq:lightcone-split}. For every $v \in \R^d \setminus \{0\}$, the explicit lift $\delta t_{\mathrm{sim}} = -q t\langle d_\theta N, v\rangle$, $\delta\theta_{\mathrm{sim}} = (q-p)N v \neq 0$ annihilates $A + qB = 0$ and makes~\eqref{eq:lightcone-split} strictly negative since $0 < \nu < 1$, $N > 0$, and $K_N \succ 0$, proving signature $(1, d)$ and~\eqref{eq:speed}. Parts~(c)(i)--(iii) follow from $\nabla^2_{t,\theta}[-\ln(tN)]$, $\nabla^2_{t,\theta} U_{\mathrm{sep}}|_{t=t_0} = t_0^{-\nu-1}\bigl[\nu(1-\nu)N_0\delta t^2 + t_0^2 K_N[\delta\theta,\delta\theta]\bigr]$, and setting $\delta t = dN = 0$ in~\eqref{eq:lightcone-split}. Certified factor-for-factor in Lean~4 as \texttt{theorem2A}, \texttt{theorem2B}, and \texttt{theorem2C}.
+\end{proof}
+
+% ============================================================================
+\section{What Observing Means: Empirical Bayes, Horizons, and Milne Vacuum}\label{sec:observation}
+
+In textbook parametric inference, ``truth'' is quietly assumed to be some $p_{\theta_*} \in \Mcal$. In real scientific practice---as Robbins emphasized in founding Empirical Bayes~\cite{robbins1964}---observations arise from an unknown prior or mixture $q_{\mathrm{marg}}(x) = \int_\Theta p_\theta(x)\,d\mathrm{H}(\theta)$ (or an unconstrained nature law $q_{\mathrm{truth}} \in \Ptilde(\Xcal)$) that generally lies \emph{outside} any single $p_\theta \in \Mcal$, and the empirical distribution must be used to infer the plausibility measure $\mathrm{H}$ itself. In Zhu and Rohwer's decision-theoretic formulation on $\Ptilde(\Xcal)$~\cite{zhu1998}, summarizing data or a posterior belief state under $\delta$-deviation yields a unique $(1-\delta)$-barycenter \emph{ideal estimate} $\bar{q}_{\obs} \in \Ptilde(\Xcal)$ characterized by $l_{1-\delta}(\bar{q}_{\obs}) = \mathbb{E}[l_{1-\delta}(p)]$, which likewise almost never lies on $\Mcal$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_droplet_cone_horizon.pdf}
+  \caption{\textbf{Geometry of Unnormalized Observation.} \emph{(a)}~On the unnormalized cone $(t,\theta)$, the self-dual ($\nu = 1/2$) Droplet induces a $(1, d)$ lightcone ($c_{1/2} = 1$) whose $K = -1$ hyperbolic pseudosphere slices satisfy $G^{(4)}_{\mu\nu} \equiv 0$ (Theorem~\ref{thm:cone-gr}); conditioning on $\bar{q}_{\obs}$ carves a static causal horizon $\partial\Theta_H = \{2\Phi_{\obs}(\theta) = 1\}$ (Theorem~\ref{thm:horizon}), whereas premature normalization ($t \equiv 1$) slices away the clock. \emph{(b)}~Out-of-model misspecification $\approxerr = \inf_{\theta\in\Theta} I_\delta(p_\theta : \bar{q}_{\obs})$ shrinks and ultimately extinguishes the Escort Droplet ($\beta\nu\approxerr \ge \pi_0^\nu \implies \eta^* \equiv 0$), whereas the 2003 linear-budget Student-$t$ tail~\cite{rodriguez2003} remains strictly positive even when $\Mcal$ is falsified.}
+  \label{fig:cone-horizon}
+\end{figure}
+
+What, geometrically, happens when $\Mcal = \{p_\theta : \theta \in \Theta\} \subset \mathcal{P}(\Xcal)$ confronts $\bar{q}_{\obs} \in \Ptilde(\Xcal)$? For \emph{any} reference point $p_{\hat{\theta}} \in \Mcal$---without assuming $\Mcal$ is flat or convex---expanding~\eqref{eq:I-delta} in dual coordinates $l_\delta(p) := p^\delta/\delta$ and $l_{1-\delta}(q) := q^{1-\delta}/(1-\delta)$ yields the exact three-point \textbf{Generalized Cosine Law} on $\Ptilde(\Xcal)$~\cite{csiszar1975,amari1985,zhu1998,rodriguez2003}:
+\begin{equation}\label{eq:cosine-law}
+  I_\delta(p_\theta : \bar{q}_{\obs}) \;=\; I_\delta(p_{\hat{\theta}} : \bar{q}_{\obs}) \;+\; I_\delta(p_\theta : p_{\hat{\theta}}) \;-\; \int_\Xcal \bigl(l_\delta(p_\theta) - l_\delta(p_{\hat{\theta}})\bigr)\,\underbrace{\bigl(l_{1-\delta}(\bar{q}_{\obs}) - l_{1-\delta}(p_{\hat{\theta}})\bigr)}_{=:\,r_{\obs}}.
+\end{equation}
+Equation~\eqref{eq:cosine-law} governs three progressively richer geometric regimes:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Universal Horizon Extinction (Zero Convexity Needed; Lean \texttt{theorem3A})}: On \emph{any} model $\Mcal$, define the out-of-model approximation gap $\approxerr := \inf_{\theta \in \Theta} I_\delta(p_\theta : \bar{q}_{\obs}) \ge 0$ and the dimensionless observation potential
+  \begin{equation}\label{eq:phi-obs}
+    2\Phi_{\obs}(\theta) \;:=\; \frac{\beta\nu}{\pi_0(\theta)^\nu}\,I_\delta(p_\theta : \bar{q}_{\obs}) \;\ge\; \frac{\beta\nu}{\pi_0(\theta)^\nu}\,\approxerr,
+    \qquad
+    N(\theta) \;=\; \pi_0(\theta)^\nu\bigl(1 - 2\Phi_{\obs}(\theta)\bigr).
+  \end{equation}
+  In 2003 (linear action $\Acal_{\mathrm{lin}}$~\cite[Theorem~5]{rodriguez2003}), $\approxerr$ entered the \emph{denominator} $[1 + \alpha\nu I_\delta(p_\theta : \bar{q}_{\obs})]^{-1/\nu} > 0$: a completely falsified model never vanished, merely diluting its effective precision. In the Escort Droplet~\eqref{eq:droplet}, $2\Phi_{\obs}(\theta)$ enters by \emph{subtraction}: whenever $\beta\nu\,\approxerr \ge \sup_{\theta\in\Theta}\pi_0(\theta)^\nu$, we have $N(\theta) \le 0$ everywhere on $\Theta$ and the entire model suffers \textbf{Horizon Extinction} ($\eta^* \equiv 0$, Figure~\ref{fig:cone-horizon}b), realizing the 1998 conjecture of an inferential horizon across which estimation inside $\Mcal$ ceases to exist~\cite{rodriguez1998}.
+  \item \textbf{Exact Generalized Pythagoras on $\delta$-Flat Cones}: When a cone model $\tilde{\Mcal} \subset \Ptilde(\Xcal)$ is $\delta$-affine in $l_\delta$ (or in the normalized dual exponential/mixture limits $\delta \to 0^+, 1^-$ for $\bar{q}_{\obs} \in \mathcal{P}(\Xcal)$~\cite{amari1985}) and $p_{\hat{\theta}}$ is an interior $(1-\delta)$-projection, first-order optimality kills the cross-integral in~\eqref{eq:cosine-law} identically, leaving $I_\delta(p_\theta : \bar{q}_{\obs}) = \approxerr + I_\delta(p_\theta : p_{\hat{\theta}})$ (with $\ge$ on $\delta$-convex cones~\cite{zhu1998,rodriguez2003}).
+  \item \textbf{Curved Models and the Efron--Amari Extrinsic Curvature}: A normalized curved submanifold $\Mcal \subset \mathcal{P}(\Xcal)$ is \emph{not} $\delta$-affine for $0 < \delta < 1$. Instead, at an interior minimizer $\hat{\theta} = \arg\min_{\theta\in\Theta} I_\delta(p_\theta : \bar{q}_{\obs})$ (where $\int_\Xcal \partial_i l_\delta(p_{\hat{\theta}})\,r_{\obs} = 0$), differentiating~\eqref{eq:cosine-law} twice with respect to $\theta$ reveals that the Generalized Cosine remainder \emph{is literally Efron and Amari's extrinsic statistical curvature}~\cite{efron1975,amari1985}:
+  \begin{equation}\label{eq:efron-amari}
+    \bigl(H_{\obs}(\hat{\theta})\bigr)_{ij} \;:=\; \nabla_i\nabla_j I_\delta(p_\theta : \bar{q}_{\obs})\Big\rvert_{\hat{\theta}} \;=\; G_{ij}(\hat{\theta}) \;-\; \int_\Xcal \nabla_i\nabla_j l_\delta(p_\theta)\Big\rvert_{\hat{\theta}}\,r_{\obs} \qquad (\bar{q}_{\obs} \in \mathcal{P}(\Xcal)),
+  \end{equation}
+  where for general mass $m_{\obs} = \bar{q}_{\obs}(\Xcal)$ the first term is weighted at $\delta = \tfrac{1}{2}$ by $\sqrt{\bar{q}_{\obs}/p_{\hat{\theta}}}$.
+\end{enumerate}
+
+Inside the active horizon ($2\Phi_{\obs}(\theta) < 1$), how does placing $\bar{q}_{\obs}$ into the cone deform the $(d+1)$-dimensional $(t, \theta)$ spacetime metric? Two compact identities---which we call \emph{Little Equation~\#1} and \emph{Little Equation~\#2}---give the exact answer.
+
+\begin{theorem}[Little Equation~\#1: Exact Static Horizon Deformation; Lean \texttt{theorem3B}]\label{thm:horizon}
+At the self-dual point $\nu = \tfrac{1}{2}$ with constant reference density $\pi_0 > 0$ (e.g.\ $\pi_0 \equiv 1$ for Jeffreys's measure $d\Omega_g$), let $N(\theta) = \pi_0^{1/2}\bigl(1 - 2\Phi_{\obs}(\theta)\bigr) > 0$ on the open horizon interior $\Theta_H := \{\theta \in \Theta : 2\Phi_{\obs}(\theta) < 1\}$, let $d\Phi_{\obs} = \partial_i\Phi_{\obs}(\theta)\,d\theta^i$ be the pullback differential on $\Theta$, and let $H_{\obs}(\theta) := \nabla^2_\theta I_\delta(p_\theta : \bar{q}_{\obs})$. Passing on $(0,\infty) \times \Theta_H$ to the $(d+1)$-dimensional coordinates $(\tau, \theta)$ via $\tau := \ln t + 2\ln N(\theta)$ ($d\tau = \frac{dt}{t} + 2\frac{dN}{N}$), the covariant Hessian quadratic form $\nabla^2_{t,\theta}\bigl[\tfrac{1}{2}t^2 N(\theta)^2\bigr]$ equals $t^2 N(\theta)\pi_0^{1/2}\,ds^2$, where
+\begin{equation}\label{eq:little-eq-1}
+  ds^2 \;=\; \bigl(1 - 2\Phi_{\obs}(\theta)\bigr)\,d\tau^2 \;-\; \gamma_{ij}(\theta)\,d\theta^i d\theta^j,
+  \qquad
+  \gamma_{ij}(\theta) \;:=\; \frac{\beta}{2}\bigl(H_{\obs}(\theta)\bigr)_{ij} \;+\; \frac{12\,\partial_i\Phi_{\obs}\,\partial_j\Phi_{\obs}}{1 - 2\Phi_{\obs}(\theta)}.
+\end{equation}
+On every open subset of $\Theta_H$ where $\gamma(\theta) \succ 0$ (in particular, whenever $\Theta_H$ lies inside the local convexity basin $H_{\obs}(\theta) \succ 0$), $ds^2$ has Lorentzian signature $(1, d)$, and along any causal curve ($ds^2 \ge 0$) approaching a regular horizon boundary point $\theta_\star \in \partial\Theta_H = \{2\Phi_{\obs} = 1\}$, the coordinate clock elapsed time diverges: $\Delta\tau \ge \int \frac{\sqrt{12}\,\lvert d\Phi_{\obs}\rvert}{1 - 2\Phi_{\obs}} = +\infty$.
+\end{theorem}
+
+\begin{proof}
+Write $P = \pi_0^{1/2}$, $\ell = 1 - 2\Phi_{\obs} > 0$, $N = P\ell$, $dN = -2P\,d\Phi_{\obs}$, and $\nabla^2_\theta N = -\frac{\beta}{2}P\,H_{\obs}$. From $d\tau = dt/t - 4\,d\Phi_{\obs}/\ell$ we have the exact polynomial relation $N\,dt = P t(\ell\,d\tau + 4\,d\Phi_{\obs})$. Substituting into $\nabla^2_{t,\theta}[\tfrac{1}{2}t^2 N^2] = (N\,dt)^2 + 4t(N\,dt)dN + t^2(dN)^2 + t^2 N\,\nabla^2_\theta N$ gives
+\begin{align*}
+  P^2 t^2\Bigl[(\ell\,d\tau + 4\,d\Phi_{\obs})^2 &- 8\,d\Phi_{\obs}(\ell\,d\tau + 4\,d\Phi_{\obs}) + 4\,(d\Phi_{\obs})^2 - \ell\,\tfrac{\beta}{2}\,d\theta^\top H_{\obs}d\theta\Bigr] \\
+  &\;=\; P^2 t^2\Bigl[\ell^2 d\tau^2 - 12\,(d\Phi_{\obs})^2 - \ell\,\tfrac{\beta}{2}\,d\theta^\top H_{\obs}d\theta\Bigr],
+\end{align*}
+since $\pm 8\ell\,d\tau\,d\Phi_{\obs}$ cancel and $(16 - 32 + 4)(d\Phi_{\obs})^2 = -12(d\Phi_{\obs})^2$. Dividing by $P^2 t^2 \ell = t^2 N \pi_0^{1/2} > 0$ yields~\eqref{eq:little-eq-1}. Along any curve with $ds^2 \ge 0$ inside $\{H_{\obs} \succeq 0\} \cap \Theta_H$, $(1-2\Phi_{\obs})\,d\tau^2 \ge \frac{12\,(d\Phi_{\obs})^2}{1-2\Phi_{\obs}}$, so $\lvert d\tau\rvert \ge \frac{\sqrt{12}\,\lvert d\Phi_{\obs}\rvert}{1-2\Phi_{\obs}}$, whose integral diverges logarithmically as $2\Phi_{\obs} \to 1^-$ (whereas spacelike proper radial distance $\int \frac{\sqrt{12}\,\lvert d\Phi_{\obs}\rvert}{\sqrt{1-2\Phi_{\obs}}}$ to $\partial\Theta_H$ is finite). Certified in Lean~4 (\texttt{theorem3B}) and compressed $2.27\times$ in MDL by \texttt{Simmy}.
+\end{proof}
+
+Because $\Phi_{\obs}(\theta)$ attains its minimum $\frac{\beta}{4\pi_0^{1/2}}\approxerr$ at $\hat{\theta}$ and rises outward to $\tfrac{1}{2}$ at $\partial\Theta_H$,~\eqref{eq:little-eq-1} has the exact causal architecture of a \textbf{static de~Sitter cosmological patch}~\cite{mtw1973} centered on the observer's best explanation $\hat{\theta}$: the clock lapse $g_{\tau\tau} = 1 - 2\Phi_{\obs}$ ticks fastest at $\hat{\theta}$ (already redshifted if $\approxerr > 0$) and freezes to zero at $\partial\Theta_H$ (while if a non-convex model leaves the basin $\gamma(\theta) \succ 0$ before $2\Phi_{\obs}$ reaches $1$, the spatial metric itself degenerates first).
+
+What about the global $(1, 3)$ cone geometry when a prior-free hyperbolic hypothesis space is compared against flat $K = 0$ models? Along the two-point diagonal $\theta' = \theta$ of Eguchi's second-derivative metric construction applied to $\tfrac{1}{2}\tilde{t}^2\bigl[1 - I_{1/2}(p_{\theta'} : p_\theta)\bigr]^2$~\cite{eguchi1983}, one obtains the global Lorentzian warped cone $ds^2_{(4)} = d\tilde{t}^2 - \tilde{t}^2\gamma_{ij}(\theta)\,d\theta^i d\theta^j$.
+
+\begin{theorem}[Little Equation~\#2: Exact $(1, 3)$ Cone Einstein Identity and Milne Vacuum; Lean \texttt{theorem4}]\label{thm:cone-gr}
+For any four-dimensional Lorentzian warped cone $ds^2_{(4)} = d\tilde{t}^2 - \tilde{t}^2\gamma_{ij}(\theta)\,d\theta^i d\theta^j$ over a three-dimensional Riemannian hypothesis manifold $(\Theta, \gamma)$, the four-dimensional Einstein tensor $G^{(4)}_{\mu\nu} = R^{(4)}_{\mu\nu} - \frac{1}{2}R^{(4)}g_{\mu\nu}$ satisfies the exact Gauss--Codazzi identity
+\begin{equation}\label{eq:little-eq-2}
+  G^{(4)}_{\tilde{t}\tilde{t}} \;=\; \frac{{}^{(3)}\!R(\gamma) + 6}{2\,\tilde{t}^2},
+  \qquad\quad
+  G^{(4)}_{\tilde{t}i} \;=\; 0,
+  \qquad\quad
+  G^{(4)}_{ij} \;=\; {}^{(3)}\!G_{ij}(\gamma) \;-\; \gamma_{ij}.
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Prior-Free Hyperbolic Vacuum (First Ansatz of~\cite[\S4]{rodriguez1998})}: Whenever $(\Theta, \gamma)$ is a constant-curvature $K = -1$ hyperbolic pseudosphere $\mathbb{H}^3$ (${}^{(3)}\!R_{ij} = -2\gamma_{ij}$, ${}^{(3)}\!R = -6$, ${}^{(3)}\!G_{ij} = \gamma_{ij}$)---realized by the geodesic hyperbolic hemispheres of the radially symmetric location-scale space in~\cite[\S2]{rodriguez1998}---the four-dimensional Einstein tensor vanishes identically: $G^{(4)}_{\mu\nu} \equiv 0$ (flat Minkowski spacetime in Milne coordinates).
+  \item \textbf{Flat $K = 0$ Horosphere / Cartesian Regimes (Second Ansatz of~\cite[\S4]{rodriguez1998})}: On a pure $K = 0$ cone (${}^{(3)}\!R_{ij} = 0$, such as a constant-$\sigma$ horosphere slice), mixed components $G^\mu_\nu = \mathrm{diag}(3/\tilde{t}^2, 1/\tilde{t}^2, 1/\tilde{t}^2, 1/\tilde{t}^2)$ correspond to a zero-acceleration coasting fluid ($\rho + 3p = 0$); whereas expanding around a fixed observation anchor $\hat{\theta} = 0$ in flat Cartesian coordinates $(t, \theta^1, \theta^2, \theta^3)$ via the unrescaled Droplet Hessian metric $g_{\mu\nu} = \partial_\mu\partial_\nu\bigl[\tfrac{1}{2}t^2(1 - \tfrac{1}{2}r^2)^2\bigr]$ ($r^2 = \lVert\theta\rVert^2$), the lapse curvature $\nabla^2(N^2)$ and off-diagonal shift gradient flip the spatial pressures at $r = 0$ to $G^\mu_\nu(0) = \mathrm{diag}(3/t^2, -1/t^2, -1/t^2, -1/t^2)$ with $R^{(4)}(0) = 0$, the exact traceless radiation fluid $p = \tfrac{1}{3}\rho$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct Gauss--Codazzi computation for $g_{00} = 1$, $g_{ij} = -\tilde{t}^2\gamma_{ij}$ gives $K_{ij} = -\tilde{t}\gamma_{ij}$, $R^{(4)}_{00} = 0$, $R^{(4)}_{0i} = 0$, $R^{(4)}_{ij} = {}^{(3)}\!R_{ij} + 2\gamma_{ij}$, and $R^{(4)} = -({}^{(3)}\!R + 6)/\tilde{t}^2$, yielding~\eqref{eq:little-eq-2}. Evaluating at ${}^{(3)}\!R_{ij} = -2\gamma_{ij}$ gives $G^{(4)}_{\mu\nu} \equiv 0$; evaluating $G^\mu_\nu = g^{\mu\alpha}G_{\alpha\nu}$ at ${}^{(3)}\!R_{ij} = 0$ versus expanding $\partial_\mu\partial_\nu[\tfrac{1}{2}t^2(1-r^2/2)^2]$ to second order at $r = 0$ yields~(b). Verified symbolically in SymPy (\path{scripts/verify_paper_numerics.py}) and algebraically in Lean~4 (\texttt{theorem4}).
+\end{proof}
+
+% ============================================================================
+\section{Closing the Gap: The Einstein--Hilbert Action from the Droplet}\label{sec:hilbert}
+
+Theorems~\ref{thm:horizon} and~\ref{thm:cone-gr} describe how a fixed hypothesis manifold responds to an observation. To obtain dynamical gravity, however, the metric $g$ itself must be governed by the Einstein--Hilbert integrand $R(x)\sqrt{\lvert g(x)\rvert}$ (Eq.~32 of~\cite{rodriguez1998}). Can this curvature functional descend directly from the Escort Ignorance Action $\Acal'$ of~\eqref{eq:two-actions} without inserting curvature by hand?
+
+Let $(\Omega, g)$ be a smooth $d$-dimensional Riemannian manifold with invariant volume element $d\Omega_g = \sqrt{g}\,d^dx$ (writing $\sqrt{g} := \sqrt{\det g_{ij}}$) and Jeffreys's unit reference scalar density $\pi_0 \equiv 1$ relative to $d\Omega_g$. At each candidate anchor $x_0 \in \Omega$, consider $\Acal'(x_0, \eta; g)$ over all unnormalized scalar densities $\eta \ge 0$ representing measures in $\Ptilde(\Omega)$:
+\begin{equation}\label{eq:local-escort-action}
+  \Acal'(x_0, \eta; g) \;=\; \frac{\beta}{1-\nu}\int_\Omega D(x : x_0)\,\eta(x)^{1-\nu}\,d\Omega_g(x) \;+\; \frac{1}{(1-\nu)\nu}\int_\Omega \Bigl[(1-\nu)\eta(x) + \nu - \eta(x)^{1-\nu}\Bigr]\,d\Omega_g(x).
+\end{equation}
+
+\begin{theorem}[Exact On-Shell Escort Cancellation in $\Ptilde(\Omega)$; Lean \texttt{theorem5A}, \texttt{theorem5B}]\label{thm:onshell}
+Let $0 < \nu < 1$, let $D(\cdot : x_0) \ge 0$ be measurable, and define the local surviving Droplet mass $t_\nu(x_0; g) := \int_\Omega \bigl[1 - \beta\nu\,D(x : x_0)\bigr]_+^{1/\nu}\,d\Omega_g(x)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Unconstrained Cone Minimum}: For finite total volume $\mathrm{Vol}_g(\Omega) := \int_\Omega d\Omega_g < \infty$, the functional $\Acal'(x_0, \eta; g)$ on $\Ptilde(\Omega)$ is uniquely minimized by the unnormalized Droplet $\eta^*(x \mid x_0) = \bigl[1 - \beta\nu\,D(x : x_0)\bigr]_+^{1/\nu}$. Evaluating~\eqref{eq:local-escort-action} at $\eta = \eta^*$, the escort integrals $\int_\Omega (\eta^*)^{1-\nu}\,d\Omega_g$ cancel identically, leaving
+  \begin{equation}\label{eq:onshell-identity}
+    \Acal'^*(x_0; g) \;:=\; \min_{\eta \in \Ptilde(\Omega)} \Acal'(x_0, \eta; g) \;=\; \frac{1}{1-\nu}\Bigl(\mathrm{Vol}_g(\Omega) \;-\; t_\nu(x_0; g)\Bigr).
+  \end{equation}
+  (On non-compact $\Omega$ with $\mathrm{Vol}_g(\Omega) = \infty$ and $t_\nu(x_0; g) < \infty$, subtracting the vacuum baseline $\nu/(1-\nu)$ inside the integrand of~\eqref{eq:local-escort-action} yields the finite relative minimum $-\frac{1}{1-\nu}t_\nu(x_0; g)$.)
+  \item \textbf{Unit-Normalized Minimum}: Under the probability normalization constraint $\int_\Omega \eta\,d\Omega_g = 1$ with $\mathrm{Vol}_g(\Omega) < \infty$ and non-extinct Droplet mass $0 < t_\nu(x_0; g) < \infty$, the unique minimizer is $\eta^*_{\mathrm{norm}} = \eta^* / t_\nu(x_0; g)$ with exact minimum $\Acal'^*_{\mathrm{norm}}(x_0; g) = \frac{1}{\nu} + \frac{\mathrm{Vol}_g(\Omega)}{1-\nu} - \frac{t_\nu(x_0;g)^\nu}{\nu(1-\nu)}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On $\mathrm{supp}(\eta^*) = \{1 > \beta\nu D\}$, $(\eta^*)^\nu = 1 - \beta\nu D$; multiplying by $(\eta^*)^{1-\nu}$ and integrating over $\Omega$ gives $\beta\int_\Omega D\,(\eta^*)^{1-\nu}\,d\Omega_g = \frac{1}{\nu}\bigl(\int_\Omega (\eta^*)^{1-\nu}\,d\Omega_g - t_\nu(x_0;g)\bigr)$. Substituting into~\eqref{eq:local-escort-action} cancels $\pm \frac{1}{(1-\nu)\nu}\int_\Omega (\eta^*)^{1-\nu}\,d\Omega_g$ identically and combines $\bigl(-\frac{1}{(1-\nu)\nu} + \frac{1}{\nu}\bigr)t_\nu = -\frac{1}{1-\nu}t_\nu$, proving~(a). Scaling $\eta^*_{\mathrm{norm}} = \eta^*/t_\nu$ when $t_\nu > 0$ similarly cancels the escort integral via $\beta\int_\Omega D\,(\eta^*_{\mathrm{norm}})^{1-\nu}\,d\Omega_g = \frac{1}{\nu}\bigl(\int_\Omega (\eta^*_{\mathrm{norm}})^{1-\nu}\,d\Omega_g - t_\nu^\nu\bigr)$, yielding~(b). Pointwise strict convexity and KKT boundary optimality (both inside and outside the horizon) are certified constructively at $\nu = \tfrac{1}{2}$ in Lean~4 (\texttt{theorem5A}) and the exact rational cancellations for all $\nu = p/q$ in \texttt{theorem5B} (compressed $3.91\times$ in MDL by \texttt{Simmy}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_curvature_deficit_verification.pdf}
+  \caption{\textbf{Quantitative Verification of the Droplet-to-Hilbert-Action Expansion.} \emph{(a)}~Intrinsic geodesic Droplet curvature coefficient $c_{d,\nu} = \frac{\nu}{6(d\nu + 2\nu + 2)}$ across $\nu \in (0, 1]$ and $d \in \{2,3,4\}$ (Theorem~\ref{thm:hilbert}a, solid curves) vs.\ numerical quadrature on $S^d$ at $r_H = 0.04$ (markers; relative error $< 2 \times 10^{-4}$). \emph{(b)}~Embedded Euclidean-chordal shift $(t_{1/2}^{\mathrm{emb}}/t_{1/2}^{\mathrm{flat}} - 1) \times 10^4$ vs.\ horizon radius $r_H$ on unit spheres $S^1, S^2, S^3, S^4 \subset \R^{d+1}$ (Theorem~\ref{thm:hilbert}b, solid curves vs.\ quadrature markers), confirming Gauss's \emph{Theorema Egregium} cancellation including the exact $O(r_H^2)$ vanishing on $S^2(1)$ where $\lVert H\rVert^2 = 2R = 4$.}
+  \label{fig:hilbert-verification}
+\end{figure}
+
+Theorem~\ref{thm:onshell} reduces the minimum Ignorance Action at $x_0$ directly to the surviving Droplet mass $t_\nu(x_0; g)$! Note why the local spatial integral below is formulated on a Riemannian manifold (or a spacelike geodesic ball in Lorentzian signature): a naive Lorentzian domain $\{s_g^2 \le r_H^2\}$ has infinite volume along the null cone. Expanding $t_\nu(x_0; g)$ for small horizon radius $r_H := \sqrt{2/(\beta\nu)} \ll L_{\mathrm{curv}}$ yields the Hilbert curvature scalar in three distinct settings:
+
+\begin{theorem}[Droplet Curvature Deficit and the Einstein--Hilbert Action; Lean \texttt{theorem6A}--\texttt{6C}]\label{thm:hilbert}
+Let $r_H = \sqrt{2/(\beta\nu)} > 0$ and $V_{d,\nu} := \pi^{d/2}\Gamma(1 + 1/\nu)/\Gamma(\frac{d}{2} + 1 + 1/\nu)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Intrinsic Geodesic Separation}: When $D(x : x_0) = \tfrac{1}{2}s_g(x, x_0)^2$ on a $d$-dimensional Riemannian manifold $(\Omega, g)$, expanding $d\Omega_g(u) = \bigl[1 - \frac{1}{6}R_{ij}(x_0)u^i u^j + O(\lVert u\rVert^3)\bigr]d^du$ in Riemann normal coordinates around $x_0$ yields
+  \begin{equation}\label{eq:intrinsic-hilbert}
+    t_\nu^{\mathrm{geo}}(x_0; g) \;=\; V_{d,\nu}\,r_H^d\left[\,1 \;-\; \frac{\nu\,r_H^2}{6(d\nu + 2\nu + 2)}\,R(x_0) \;+\; O(r_H^4)\,\right].
+  \end{equation}
+  At $d = 4, \nu = \tfrac{1}{2}$, $t_{1/2}^{\mathrm{geo}}(x_0; g) = \frac{\pi^2}{12}r_H^4\bigl[1 - \frac{1}{60}R(x_0)r_H^2 + O(r_H^4)\bigr]$; in the simultaneous short-horizon Gibbs limit $\nu \to 0^+$ with $\beta \gg 1/\nu$ ($r_H \ll L_{\mathrm{curv}}$), $\frac{\nu r_H^2}{6(d\nu+2\nu+2)} = \frac{1}{3\beta(d\nu+2\nu+2)} \to \frac{1}{6\beta}$ (the Seeley--DeWitt heat-kernel coefficient). Integrating the excess Droplet deficit over $x_0 \in \Omega$ gives
+  \begin{equation}\label{eq:global-hilbert}
+    \int_\Omega \Bigl(V_{d,\nu}r_H^d - t_\nu^{\mathrm{geo}}(x_0; g)\Bigr)\,d\Omega_g(x_0) \;=\; \frac{\nu\,V_{d,\nu}\,r_H^{d+2}}{6(d\nu + 2\nu + 2)}\int_\Omega R(x_0)\,\sqrt{g(x_0)}\,d^dx_0 \;+\; O(r_H^{d+4}).
+  \end{equation}
+  \item \textbf{Embedded Hellinger Statistical Submanifolds}: Let $\Psi : \Mcal \hookrightarrow L_2(\Xcal)$ be any isometrically embedded $d$-dimensional Riemannian submanifold using ambient chordal separation $D(x : x_0) = \tfrac{1}{2}\lVert\Psi(x) - \Psi(x_0)\rVert_{L_2}^2$, with second fundamental form $\mathrm{II}$ and mean-curvature vector $H = \mathrm{tr}_g\mathrm{II}$ in $L_2(\Xcal)$. Combining $\lVert\Psi(u) - \Psi(0)\rVert_{L_2}^2 = \lVert u\rVert_g^2 - \frac{1}{12}\lVert\mathrm{II}(u,u)\rVert^2 + O(\lVert u\rVert^5)$ with Gauss's \emph{Theorema Egregium} ($R = \lVert H\rVert^2 - \lVert\mathrm{II}\rVert^2$) cancels the trace-free tensor $\mathring{\mathrm{II}}$ identically, giving coefficient $-\frac{\nu\,r_H^2}{4(d\nu + 2\nu + 2)}\bigl(R(x_0) - \frac{1}{2}\lVert H(x_0)\rVert^2\bigr)$. Specializing to statistical models $\Psi = 2\sqrt{p_\theta} : \Mcal \hookrightarrow \mathcal{S}_2 \subset L_2(\Xcal)$ on the radius-$2$ Hellinger sphere ($D = I_{1/2}$, $\lVert H\rVert^2 = \lVert H_{\mathcal{S}}\rVert^2 + \frac{d^2}{4}$) yields
+  \begin{equation}\label{eq:embedded-hilbert}
+    t_\nu^{\mathrm{Hel}}(x_0; \Mcal) \;=\; V_{d,\nu}\,r_H^d\left[\,1 \;-\; \frac{\nu\,r_H^2}{4(d\nu + 2\nu + 2)}\left(R(x_0) - \frac{d^2}{8} - \frac{1}{2}\lVert H_{\mathcal{S}}(x_0)\rVert^2\right) \;+\; O(r_H^4)\,\right].
+  \end{equation}
+  \item \textbf{Lorentzian Geodesic-Ball Horizon Variation}: In any $(1, 3)$ Lorentzian spacetime $(M, g)$ of signature $(+, -, -, -)$, let $T^\mu$ be any unit timelike vector at $x_0$ and let $\Sigma_{x_0, T} := \exp_{x_0}(T^\perp \cap B_{r_H})$ be the spacelike geodesic $3$-ball orthogonal to $T^\mu$, whose extrinsic curvature vanishes at the center ($K_{ij}(x_0) = 0$) so Gauss--Codazzi gives ${}^{(3)}\!R(x_0) = 2\,G^{(4)}_{\mu\nu}(x_0)T^\mu T^\nu$. Varying the metric relative to a reference diamond at fixed $3$D Droplet mass $\delta t_\nu(x_0; h) = 0$ shifts the horizon screen area $A_2(r_H) = 4\pi r_H^2(1 - \tfrac{1}{18}{}^{(3)}\!R(x_0)r_H^2 + O(r_H^4))$ for every $\nu > 0$ (giving $-\frac{28\pi}{81}r_H^4\,\delta(G^{(4)}_{\mu\nu}(x_0)T^\mu T^\nu)$ at self-dual $\nu = \tfrac{1}{2}$) by
+  \begin{equation}\label{eq:jacobson-droplet}
+    \delta A_2\Big\rvert_{\delta t_\nu = 0} \;=\; -\frac{4\pi(3\nu + 2)}{9(5\nu + 2)}\,r_H^4\,\delta\Bigl(G^{(4)}_{\mu\nu}(x_0)\,T^\mu T^\nu\Bigr) \;+\; O(r_H^6).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), the spherical average of $R_{ij}u^i u^j$ is $\frac{r^2}{d}R(x_0)$ and $\frac{B(d/2 + 1, 1 + 1/\nu)}{B(d/2, 1 + 1/\nu)} = \frac{d\nu}{d\nu + 2\nu + 2}$; multiplying by $-\frac{1}{6d}R(x_0)r_H^2$ gives~\eqref{eq:intrinsic-hilbert}--\eqref{eq:global-hilbert}. For~(b), substituting $\rho^2 = r^2 - \frac{1}{12}\lVert\mathrm{II}(\hat{u},\hat{u})\rVert^2 r^4$ contributes radial Jacobian factor $1 + \frac{d+2}{24}\lVert\mathrm{II}(\hat{u},\hat{u})\rVert^2\rho^2$. Averaging $\hat{u}^i\hat{u}^j\hat{u}^k\hat{u}^l$ over $S^{d-1}$ gives $\frac{\lVert H\rVert^2 + 2\lVert\mathrm{II}\rVert^2}{d(d+2)}$; combining with $-\frac{R}{6d}$ and Gauss's identity $\lVert\mathrm{II}\rVert^2 = \lVert H\rVert^2 - R$ yields $\frac{\lVert H\rVert^2 - 2R}{8d}$, and $\lVert H\rVert^2 = \lVert H_{\mathcal{S}}\rVert^2 + d^2/4$ on $\mathcal{S}_2$ gives~\eqref{eq:embedded-hilbert}. (In \texttt{scripts/verify\_paper\_numerics.py},~\eqref{eq:embedded-hilbert} is verified both on umbilic spheres $S^d$ in Figure~\ref{fig:hilbert-verification}b and by $2$D quadrature on the \emph{non-umbilic} Clifford torus $S^1(\sqrt{2}) \times S^1(\sqrt{2}) \subset \mathcal{S}_2$ where $R = 0$, $H_{\mathcal{S}} = 0$, $\lVert\mathring{\mathrm{II}}\rVert^2 = \tfrac{1}{2} \neq 0$, matching $+\frac{1}{40}r_H^2$ at $\nu = \tfrac{1}{2}$ to $4.8 \times 10^{-5}$ relative accuracy.) For~(c), holding $t_\nu \propto r_H^3(1 - c_{3,\nu}{}^{(3)}\!R\,r_H^2)$ fixed enforces $\frac{\delta r_H}{r_H} = \frac{1}{3}c_{3,\nu}r_H^2\,\delta({}^{(3)}\!R)$ with $c_{3,\nu} = \frac{\nu}{6(5\nu + 2)}$, giving $\delta A_2 = 4\pi r_H^4(\frac{2}{3}c_{3,\nu} - \frac{1}{18})\delta({}^{(3)}\!R)$ and~\eqref{eq:jacobson-droplet}. Certified in Lean~4 (\texttt{theorem6A}--\texttt{6C}).
+\end{proof}
+
+Two classical bridges connect Theorem~\ref{thm:hilbert} to relativistic field equations:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Lovelock's Uniqueness Theorem~\cite{lovelock1971}}: Smooth invertible sufficient reparameterizations act as $\mathrm{Diff}(\Omega)$. In four dimensions, Lovelock proved that the \emph{only} $\mathrm{Diff}(\Omega)$-invariant local action yielding symmetric, divergence-free, second-order metric field equations is the Hilbert functional $-\frac{1}{16\pi G}\int (R^{(4)} + 2\Lambda)\sqrt{-g}\,d^4x$ (up to the topological Gauss--Bonnet invariant), producing $G^{(4)}_{\mu\nu} - \Lambda g_{\mu\nu} = 8\pi G\,T_{\mu\nu}$. Theorem~\ref{thm:hilbert} derives the local scalar-curvature integrand directly from the $O(r_H^2)$ Droplet mass deficit.
+  \item \textbf{Jacobson's Causal-Diamond Equilibrium~\cite{jacobson1995,jacobson2016}}: Equation~\eqref{eq:jacobson-droplet} holds directly in $(1, 3)$ Lorentzian signature without Wick rotation, replacing Jacobson's geometric volume constraint $\delta V_3 = 0$ with fixed surviving Droplet mass $\delta t_\nu = 0$. If one \emph{imports} Jacobson's two quantum postulates---horizon entanglement entropy $S_{\mathrm{UV}} = A_2/(4G_{\mathrm{eff}})$ relative to a maximally symmetric reference diamond of curvature $\Lambda$ (allowing non-conformal matter shift $\delta X$) and modular-Hamiltonian variation $\delta S_{\mathrm{matter}} \propto r_H^4\,(\delta T_{\mu\nu} - \delta X\,g_{\mu\nu})T^\mu T^\nu$ across all unit timelike $T^\mu$~\cite{jacobson2016}---then $\delta S_{\mathrm{total}}|_{x_0} = 0$ enforces $G^{(4)}_{\mu\nu} - \Lambda g_{\mu\nu} = \kappa T_{\mu\nu}$ pointwise.
+\end{enumerate}
+
+% ============================================================================
+\section{Machine Certification in Lean~4 and Compression via \texttt{Simmy}}\label{sec:lean-simmy}
+
+To eliminate sign slips or algebraic errors, the discrete, Clifford-algebraic, Lorentzian-signature, Gauss--Codazzi, and KKT/on-shell algebraic cores of \S\ref{sec:cone}--\S\ref{sec:antikoolaid} have been formalized in standalone Lean~4.36.0 (\texttt{lean/SpacetimeFromIgnorance.lean}, $1{,}060$~lines, bare \texttt{Init} kernel, zero external imports, zero custom axioms, \texttt{0 sorry}). Table~\ref{tab:lean-simmy} summarizes all $14$ Lean theorems alongside the Rissanen Minimum Description Length (MDL)~\cite{rissanen1978} compressions computed by our Rust \texttt{Simmy} symbolic annealing engine across the $8$ rational/polynomial expressions of the suite ($A \mapsto B$ algebraic simplifications as well as $A - B \mapsto 0$ identity reductions, reducing total MDL from $281.0$ to $91.0$, $3.09\times$, with SymPy zero residual on every expression).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Summary of Lean~4.36.0 bare-kernel certifications (\texttt{0 sorry}) and \texttt{Simmy} MDL compressions across the $14$ Lean theorems and $8$ symbolic expressions of this paper.}
+\label{tab:lean-simmy}
+\vspace{0.35em}
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Theorem} & \textbf{Raw MDL} & \textbf{Simmy MDL} & \textbf{Kernel} \\
+\midrule
+Thm.~\ref{thm:cone-sta}a (Hellinger Cone Split) & \texttt{theorem1A} & $53.0$ & $18.0$ ($2.94\times$) & \texttt{0 sorry} \\
+Thm.~\ref{thm:cone-sta}b ($\mathrm{STA}$ Assoc., $I^2=-1$, Spinors) & \texttt{theorem1B} & --- & \emph{core Init} & \texttt{0 sorry} \\
+Thm.~\ref{thm:lightcone}a,b ($(1,d)$ Lightcone, $c_\nu$) & \texttt{theorem2A}, \texttt{2B} & $53.0$ & $1.0$ ($53.0\times$) & \texttt{0 sorry} \\
+Thm.~\ref{thm:lightcone}c (3 No-Go Boundaries) & \texttt{theorem2C} & --- & \emph{core Init} & \texttt{0 sorry} \\
+Thm.~\ref{thm:horizon} (Misspec.\ \& Horizon Metric) & \texttt{theorem3A}, \texttt{3B} & $50.0$ & $22.0$ ($2.27\times$) & \texttt{0 sorry} \\
+Thm.~\ref{thm:cone-gr} (Cone $G_{\mu\nu}$ \& Milne Vacuum) & \texttt{theorem4} & $1.0$ & $1.0$ ($1.00\times$) & \texttt{0 sorry} \\
+Thm.~\ref{thm:onshell}a (Unnormalized On-Shell $\Acal'^*$) & \texttt{theorem5A}, \texttt{5B.1} & $43.0$ & $11.0$ ($3.91\times$) & \texttt{0 sorry} \\
+Thm.~\ref{thm:onshell}b (Normalized On-Shell $\Acal'^*_{\mathrm{norm}}$) & \texttt{theorem5B.2} & $38.0$ & $18.0$ ($2.11\times$) & \texttt{0 sorry} \\
+Thm.~\ref{thm:hilbert}a,b ($R\sqrt{g}$ \& Gauss Egregium) & \texttt{theorem6A}, \texttt{6B} & $32.0$ & $9.0$ ($3.56\times$) & \texttt{0 sorry} \\
+Thm.~\ref{thm:hilbert}c (Geodesic-Ball Area Variation) & \texttt{theorem6C} & $11.0$ & $11.0$ ($1.00\times$) & \texttt{0 sorry} \\
+Prop.~\ref{prop:perelman} (Perelman $\Ptilde$ vs.\ Conformal) & \texttt{theorem7} & --- & \emph{core Init} & \texttt{0 sorry} \\
+\midrule
+\textbf{Total Certified Suite} & \textbf{14 Thms / 8 Exprs} & $\mathbf{281.0}$ & $\mathbf{91.0}$ ($\mathbf{3.09\times}$) & \textbf{100\% Exact} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Anti-Kool-Aid Audit: Proven Theorems vs.\ Open Frontiers}\label{sec:antikoolaid}
+
+Honest science requires stating where an explanation stops. Below we document four sharp boundaries separating our proven theorems from physical speculation.
+
+\paragraph{1. Continuum Calculus vs.\ Bare-Kernel Algebraic Formalization.}
+Lean~4's bare \texttt{Init} kernel certifies exact polynomial, order, Clifford-cocycle, and quadratic-form identities over $\Z$ and $\N$ without real-analysis or measure-theory axioms. Specifically: \texttt{theorem1A}--\texttt{theorem4} certify the exact finite-dimensional vector, $16$-dimensional $\mathrm{STA}$, rational-$\nu$ Lorentzian Hessian, horizon-coordinate, and Gauss--Codazzi algebraic identities; \texttt{theorem5A} certifies constructive KKT global optimality (including outside the horizon) at self-dual $\nu = \tfrac{1}{2}$ while \texttt{theorem5B} certifies the on-shell escort cancellation over all rational $\nu = p/q$; and \texttt{theorem6A}--\texttt{6C} certify the exact rational Beta-recurrence ratios, Gauss \emph{Theorema Egregium} contractions, and area-variation signs once the continuum Riemann normal coordinate expansion $d\Omega_g(u) = \bigl[1 - \frac{1}{6}R_{ij}u^i u^j + O(\lVert u\rVert^3)\bigr]d^du$ and Gamma integral $V_{d,\nu}$ are supplied from smooth geometry (cross-checked symbolically in SymPy and numerically by quadrature in \texttt{scripts/verify\_paper\_numerics.py}).
+
+\paragraph{2. Why Vary $g$? (Level~2 Inference vs.\ Level~3 Adaptive Geometry).}
+In ordinary statistical inference, $(\Mcal, g)$ is fixed problem data and only the plausibility measure $\eta$ on $\Mcal$ is varied (\emph{Level~2}). Varying $g$ itself under~\eqref{eq:global-hilbert} represents \emph{adaptive model generation} (\emph{Level~3}: choosing which hypothesis manifold to inhabit~\cite{rodriguez1998,rodriguez2003}). Within a finite-dimensional sample space $\Xcal$, not every metric variation $\delta g_{\mu\nu}$ is realizable inside $\mathcal{S}_2 \subset L_2(\Xcal)$ (and~\eqref{eq:embedded-hilbert} carries an explicit extrinsic mean-curvature penalty $-\frac{1}{2}\lVert H_{\mathcal{S}}\rVert^2$); unrestricted isometric variations require an infinite-dimensional ambient sample space $\Xcal$ (matching Claim~2 of~\cite{rodriguez1998}). Likewise, the quantum entanglement postulates ($S_{\mathrm{UV}} = A_2/(4G_{\mathrm{eff}})$ and modular boost $\delta S_{\mathrm{matter}}$) invoked in Jacobson's causal-diamond step remain imported physical hypotheses rather than consequences of classical measure theory alone.
+
+\paragraph{3. Euclidean Saddle Pathology and Perelman's Unnormalized Measure Fix.}
+In Riemannian signature ($d \ge 3$), neither $+\int_\Omega R\sqrt{g}\,d^dx$ nor the Euclidean gravity action $I_E[g] = -\int_\Omega R\sqrt{g}\,d^dx$ is bounded below over all metrics: under $g_{ij} = \varphi^{4/(d-2)}\bar{g}_{ij}$ on a closed manifold, $\int_\Omega R(g)\sqrt{g}\,d^dx = \int_\Omega \bigl[\bar{R}\varphi^2 + \frac{4(d-1)}{d-2}\lvert\bar{\nabla}\varphi\rvert^2\bigr]\sqrt{\bar{g}}\,d^dx$, so $I_E[g]$ is positive on transverse-traceless shears but unbounded below on rapid conformal oscillations (the Gibbons--Hawking--Perry conformal factor pathology~\cite{ghp1978}), whereas $+\int_\Omega R\sqrt{g}\,d^dx$ has the opposite sign on both sectors. As observed in~\cite[Eq.~180]{rodriguez2003}, Perelman~\cite{perelman2002} cured this exact Riemannian pathology by pairing $g$ with a smooth positive \textbf{measure} $d\tilde{\mu} = e^{-f}\sqrt{g}\,d^dx = \Psi^2\,d\Omega_g \in \Ptilde(\Omega)$ held \emph{fixed} during metric variations ($\delta(e^{-f}\sqrt{g}) = 0 \implies \delta f = \frac{1}{2}\mathrm{tr}_g\delta g$, canceling the second-derivative conformal variation of $R$):
+
+\begin{proposition}[Perelman's Functional as Information-Metric Regularization; Lean \texttt{theorem7}]\label{prop:perelman}
+Writing $\Psi := e^{-f/2} = \sqrt{d\tilde{\mu}/d\Omega_g}$, Perelman's $\mathcal{F}$-functional takes the exact form
+\begin{equation}\label{eq:perelman}
+  \mathcal{F}(g, \Psi) \;=\; \int_\Omega \bigl(R + \lvert\nabla f\rvert^2\bigr)e^{-f}\sqrt{g}\,d^dx
+  \;=\; \int_\Omega \Bigl(R\,\Psi^2 \;+\; 4\,g^{ij}\,\partial_i\Psi\,\partial_j\Psi\Bigr)\sqrt{g}\,d^dx,
+\end{equation}
+whose second term $4\int_\Omega g^{ij}\partial_i\Psi\,\partial_j\Psi\,\sqrt{g}\,d^dx \ge 0$ is the positive-semidefinite \textbf{Information Metric} Dirichlet energy of $\Psi$, so that the ground-state eigenvalue $\lambda(g) := \inf_{\int_\Omega\Psi^2\sqrt{g}=1}\mathcal{F}(g,\Psi)$ of $-4\Delta_g + R$ is finite on every smooth closed Riemannian manifold. In Lorentzian signature $(1, 3)$, hyperbolicity replaces ellipticity and the Hilbert action acts as a stationary-phase functional rather than a Riemannian minimum.
+\end{proposition}
+
+\paragraph{4. The Cosmological Constant Hierarchy ($\Lambda_{\mathrm{eff}} \sim r_H^{-2}$).}
+In the integrated on-shell action $\int_\Omega \Acal'^*(x_0; g)\,d\Omega_g(x_0)$, the zeroth-order volume term $\propto \int_\Omega \sqrt{g}\,d^dx$ enters one power of $r_H^{-2} = \beta\nu / 2$ larger than the $O(r_H^2)$ Hilbert curvature term~\eqref{eq:global-hilbert}. Unless total volume $\mathrm{Vol}_g(\Omega)$ is held fixed (unimodular variation) or subtracted against a prior-free reference vacuum---such as the $K = -1$ Milne pseudosphere of Theorem~\ref{thm:cone-gr}a where $G^{(4)}_{\mu\nu} \equiv 0$---unconstrained volume variation induces a cutoff-scale cosmological constant $\Lambda_{\mathrm{eff}} \sim r_H^{-2}$, the exact inference-geometric twin of Sakharov's induced-gravity cosmological constant problem~\cite{sakharov1967}.
+
+% ============================================================================
+\section{Conclusion: Truth, Time, and Unnormalized Ignorance}\label{sec:conclusion}
+
+Let us summarize the road traveled from~\cite{rodriguez1998,rodriguez2003} to the present theorems:
+\begin{enumerate}[leftmargin=2em]
+  \item Leaving finite measures unnormalized in the Hellinger--Neveu--Zhu--Rohwer cone $\Ptilde(\Xcal)$ promotes inference from a static $d$-dimensional manifold $\Theta$ to a $(d+1)$-dimensional arena $(t, \theta)$ in which $t > 0$ tracks surviving plausibility volume---playing the scalar counterpart to Hestenes's oriented $4$-volume pseudoscalar $I^2 = -1$ on even spinors in $\mathrm{STA}$.
+  \item Replacing unbounded exponential or Student-$t$ tails with the bounded-surprise Escort Droplet ($0 < \nu < 1$) turns $(t, \theta)$ on any locally concave survival basin into a universal $(1, d)$ Lorentzian causal cone with unit speed $c_{1/2} = 1$ at the self-dual point $\nu = \tfrac{1}{2}$.
+  \item Conditioning on an Empirical Bayes observation $\bar{q}_{\obs} \in \Ptilde(\Xcal)$ deforms that cone via~\eqref{eq:little-eq-1} into a static causal horizon around $\hat{\theta}$ (extinguishing falsified models whenever $\beta\nu\,\approxerr \ge \pi_0^\nu$), while $K = -1$ hyperbolic pseudospheres satisfy $G^{(4)}_{\mu\nu} \equiv 0$ identically.
+  \item Minimizing the Escort Ignorance Action in $\Ptilde(\Omega)$ cancels all escort powers on-shell and leaves the local surviving Droplet mass $t_\nu(x_0; g)$, whose $O(r_H^2)$ deficit is governed---both intrinsically and on embedded Hellinger statistical submanifolds---by the Einstein--Hilbert integrand $R\sqrt{g}$.
+\end{enumerate}
+Whether physical spacetime literally \emph{is} an infinite-dimensional statistical inference engine or shares its universal symmetry and bounded-ignorance architecture remains an empirical question for physics. What is no longer a guess is the mathematics: \emph{uncertainty without premature normalization already carries an arrow of surviving volume, a causal lightcone, static horizons, and the Hilbert curvature cost.}
+
+% ============================================================================
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{amari1985}
+S.-i.\ Amari,
+\emph{Differential-Geometrical Methods in Statistics},
+Lecture Notes in Statistics, Vol.~28, Springer-Verlag, New York (1985).
+
+\bibitem{caticha2011}
+A.\ Caticha,
+``Entropic Dynamics, Time and Quantum Theory,''
+\emph{J.\ Phys.\ A: Math.\ Theor.}\ \textbf{44}, 225303 (2011); see also
+\emph{Entropic Physics: Probability, Entropy, and the Foundations of Physics} (2021).
+
+\bibitem{csiszar1975}
+I.\ Csisz\'ar,
+``$I$-Divergence Geometry of Probability Distributions and Minimization Problems,''
+\emph{Ann.\ Probab.}\ \textbf{3}(1), 146--158 (1975).
+
+\bibitem{efron1975}
+B.\ Efron,
+``Defining the Curvature of a Statistical Problem (with Applications to Second Order Efficiency),''
+\emph{Ann.\ Statist.}\ \textbf{3}(6), 1189--1242 (1975).
+
+\bibitem{eguchi1983}
+S.\ Eguchi,
+``Second Order Efficiency of Minimum Contrast Estimators in a Curved Exponential Family,''
+\emph{Ann.\ Statist.}\ \textbf{11}(3), 793--803 (1983).
+
+\bibitem{ghp1978}
+G.\ W.\ Gibbons, S.\ W.\ Hawking, and M.\ J.\ Perry,
+``Path Integrals and the Indefiniteness of the Gravitational Action,''
+\emph{Nucl.\ Phys.\ B}\ \textbf{138}, 141--150 (1978).
+
+\bibitem{hellinger1909}
+E.\ Hellinger,
+``Neue Begr\"undung der Theorie quadratischer Formen von unendlichvielen Ver\"anderlichen,''
+\emph{J.\ Reine Angew.\ Math.}\ \textbf{136}, 210--271 (1909).
+
+\bibitem{hestenes1966}
+D.\ Hestenes,
+\emph{Space-Time Algebra},
+Gordon and Breach, New York (1966).
+
+\bibitem{hestenes1984}
+D.\ Hestenes and G.\ Sobczyk,
+\emph{Clifford Algebra to Geometric Calculus},
+D.\ Reidel, Dordrecht (1984).
+
+\bibitem{jacobson1995}
+T.\ Jacobson,
+``Thermodynamics of Spacetime: The Einstein Equation of State,''
+\emph{Phys.\ Rev.\ Lett.}\ \textbf{75}, 1260--1263 (1995), \texttt{arXiv:gr-qc/9504004}.
+
+\bibitem{jacobson2016}
+T.\ Jacobson,
+``Entanglement Equilibrium and the Einstein Equations,''
+\emph{Phys.\ Rev.\ Lett.}\ \textbf{116}, 201101 (2016), \texttt{arXiv:1505.04753}.
+
+\bibitem{jaynes1957}
+E.\ T.\ Jaynes,
+``Information Theory and Statistical Mechanics,''
+\emph{Phys.\ Rev.}\ \textbf{106}, 620--630; \textbf{108}, 171--190 (1957).
+
+\bibitem{jeffreys1946}
+H.\ Jeffreys,
+``An Invariant Form for the Prior Probability in Estimation Problems,''
+\emph{Proc.\ R.\ Soc.\ Lond.\ A}\ \textbf{186}(1007), 453--461 (1946).
+
+\bibitem{lovelock1971}
+D.\ Lovelock,
+``The Einstein Tensor and Its Generalizations,''
+\emph{J.\ Math.\ Phys.}\ \textbf{12}, 498--501 (1971).
+
+\bibitem{mtw1973}
+C.\ W.\ Misner, K.\ S.\ Thorne, and J.\ A.\ Wheeler,
+\emph{Gravitation},
+W.\ H.\ Freeman, San Francisco (1973).
+
+\bibitem{neveu1965}
+J.\ Neveu,
+\emph{Mathematical Foundations of the Calculus of Probability},
+Holden-Day, San Francisco (1965) [French original: \emph{Bases math\'ematiques du calcul des probabilit\'es}, Masson, Paris, 1964].
+
+\bibitem{perelman2002}
+G.\ Perelman,
+``The Entropy Formula for the Ricci Flow and Its Geometric Applications,''
+\texttt{arXiv:math/0211159} (2002).
+
+\bibitem{rissanen1978}
+J.\ Rissanen,
+``Modeling by Shortest Data Description,''
+\emph{Automatica}\ \textbf{14}(5), 465--471 (1978).
+
+\bibitem{robbins1964}
+H.\ Robbins,
+``The Empirical Bayes Approach to Statistical Decision Problems,''
+\emph{Ann.\ Math.\ Statist.}\ \textbf{35}(1), 1--20 (1964).
+
+\bibitem{rodriguez1998}
+C.\ C.\ Rodr\'iguez,
+``Are We Cruising a Hypothesis Space?,''
+\texttt{arXiv:physics/9808009} (Aug.\ 1998), \url{https://arxiv.org/abs/physics/9808009}.
+
+\bibitem{rodriguez1998unreal}
+C.\ C.\ Rodr\'iguez,
+``Unreal Probabilities: Partial Truth with Clifford Numbers,''
+\texttt{arXiv:physics/9808010} (Aug.\ 1998), \url{https://arxiv.org/abs/physics/9808010}.
+
+\bibitem{rodriguez2003}
+C.\ C.\ Rodr\'iguez,
+``A Geometric Theory of Ignorance,''
+manuscript (July~31, 2003), \url{https://omega0.xyz/omega8008/ignorance/ignorance03.pdf}.
+
+\bibitem{rodriguez2026}
+C.\ C.\ Rodr\'iguez,
+``Robust Sequential Tracking via Bounded Information Geometry and Non-Parametric Field Actions (\emph{The Theory of Ignorance: The Droplet}),''
+\texttt{arXiv:2603.13613} (2026).
+
+\bibitem{sakharov1967}
+A.\ D.\ Sakharov,
+``Vacuum Quantum Fluctuations in Curved Space and the Theory of Gravitation,''
+\emph{Dokl.\ Akad.\ Nauk SSSR}\ \textbf{177}, 70--71 (1967) [\emph{Sov.\ Phys.\ Dokl.}\ \textbf{12}, 1040--1041 (1968)].
+
+\bibitem{zhu1998}
+H.\ Zhu and R.\ Rohwer,
+``Information Geometry, Bayesian Inference, Ideal Estimates and Error Decomposition,''
+Santa Fe Institute / NCRG manuscript (April~24, 1998), \url{https://omega0.xyz/omega8008/ignorance/zhu98.pdf}.
+
+\end{thebibliography}
+
+\end{document}
