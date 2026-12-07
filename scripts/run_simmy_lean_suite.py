@@ -107,6 +107,24 @@ PAPER_EXPRESSIONS = [
         "raw": "(-Ma)*(Ma*(2*Mb*Pb) - 0*Mbb) + Mb*(Ma*(Ma*Pb + Mb*Pa) - 0*Mab) + Ma*Mb*(Ma*Pb - Mb*Pa)",
         "sympy_vars": ["Ma", "Mb", "Mbb", "Mab", "Pa", "Pb"],
     },
+    {
+        "id": "thm9F_dewitt_fiber_d4_exponent",
+        "name": "Dragon #1 (Claw 1): DeWitt Tensor Fiber Determinant Exponent D=4 Factorization",
+        "raw": "(D*(D + 1) - 4*(D + 1)) - (D + 1)*(D - 4)",
+        "sympy_vars": ["D"],
+    },
+    {
+        "id": "thm9G_compact_hellinger_square_completion",
+        "name": "Dragon #1 (Claw 2): Infinite-Mode Compact Hellinger Trace-Class Self-Dual Expectation",
+        "raw": "45*M^2 - 30*M*Tr1 + 9*Tr2 + 5*(Tr1^2 - Tr2)",
+        "sympy_vars": ["M", "Tr1", "Tr2"],
+    },
+    {
+        "id": "thm9G_compact_hellinger_2mode_residual",
+        "name": "Dragon #1 (Claw 2): 2-Mode Compact Hellinger Zero-Point & Variance Floor Residual",
+        "raw": "45*M^2 - 30*M*(l1 + l2) + 9*(l1^2 + l2^2) + 10*l1*l2 - (5*(3*M - l1 - l2)^2 + 4*(l1^2 + l2^2))",
+        "sympy_vars": ["M", "l1", "l2"],
+    },
 ]
 
 

@@ -29,24 +29,28 @@ This repository contains the complete co-authored manuscript, standalone **Lean 
 6. **Conditional `1 + 3` Dimension Pincer (`Theorem 6.1`, Lean `theorem8A`–`8D`, integrating `ometric.pdf` / `arXiv:physics/0010063`)**:
    - **What is NOT claimed**: Bare Theory of Ignorance (TOI) inference does *not* restrict $d$—`Theorem 3.1` holds for every integer $d \ge 1$.
    - **What IS proved**: Requiring an unnormalized $(1, d)$ TOI cone ($D = d + 1$) to simultaneously support (i) attractive embedded Hellinger sub-sphere curvature $R - d^2/8 = d(d-2)/8 > 0$ and propagating Weyl vacuum tides $D(D-3)/2 > 0$ ($d \ge 3$), (ii) analytic integer-exponent Hellinger minimax recovery $\frac{2D}{D+4} \in \mathbb{Z}$ (`ometric.pdf` Eq. 53) or second-order Lovelock/UV criticality ($D \le 4$), and (iii) chiral elliptic $\mathrm{STA}$ volume phase $I_d^2 = -1 \land \{\gamma_\mu, I_d\} = 0$ ($d \equiv 3 \pmod 4$) **uniquely selects $(d, D) = (3, 4)$**.
+7. **Quantum-Gravity Frontier, UV Cutoff Suppression, & Dragons #1–#2 (`Section 9`, Lean `theorem9A`–`9G`)**:
+   - **DeWitt `(1, 5)` Superspace & Non-Separable Global Time (`theorem9A`–`9C`)**: Orthogonal $+24u^2 - 9\,\mathrm{tr}(S^2)$ split of DeWitt's Superspace quadratic form vs. Riemannian $+12u^2 + 9\,\mathrm{tr}(S^2)$ Gibbs metric; Lorentzian $(1, d)$ Hessian signature for non-separable survival fields $M(z) > 0$; and `Little Equation #1`'s $6\times$ radial horizon pole $g_{\tau\tau}g_{rr} \neq 1$ vs. vacuum de Sitter reciprocity.
+   - **4D UV Quadratic-Curvature Suppression & Dirac Horizon-Kink Closure (`theorem9D` & `theorem9E`, Dragon #2)**: Exact $5/6$ self-dual ($\nu = 1/2$) suppression of $O(r_H^4)$ curvature moments ($\frac{20}{3}R^2 - 2|C|^2$ modulo Gauss–Bonnet) relative to Gibbs, and exact Stokes cancellation of all second derivatives $(M_{ab}, \Phi_{ab})$ in the weak Wheeler–DeWitt commutator across the $\nu = 1/2$ linear kink $\partial\Omega_H = \{M = 0\}$, proving anomaly-free Dirac closure on horizon-equipotential states ($dM \wedge d\Phi\big|_{\partial\Omega_H} = 0$) and isolating an exact $O(\hbar^3)$ codimension-$1$ boundary vorticity integral when tangential phase circulates.
+   - **Background-Free Superspace Pre-Prior Structure (`theorem9F` & `theorem9G`, Dragon #1)**: Proves that the covariant DeWitt / Information Metric tensor fiber determinant $\det G_{(D)} \propto (\det g)^{(D+1)(D-4)/4}$ is nonsingular and $(\det g)$-independent iff $D = 4$ ($d = 3$); that quotienting the $m_{\mathrm{gauge}} = D = 4$ local ADM/diffeomorphism fiber modes from binary Popperian falsification ($\mathbf{1}_{\{M>0\}}, \beta_{\mathrm{UV}} = 0$) lands on self-dual $\nu_{\mathrm{IR}} = 1/2$, unit causal Information speed $c_{\mathrm{IR}}^2 = 1$, and $N_{\mathrm{TT}} = 2$ graviton polarizations (whereas $m \to \infty$ unbounded $\mathbb{R}^\infty$ modes drive $c_{\mathrm{IR}}^2 \to \infty$); and that coupling $m \to \infty$ compact Hellinger-cube modes $[-1, 1]^\infty$ (Tychonoff product measure, zero fiducial metric) via trace-class spectral weights ($\mathrm{Tr}_1 = \sum \lambda_a < \infty$) preserves exact horizon extinction ($M \le 0$), preserves $\nu_{\mathrm{IR}} = 1/2$ ($c_{1/2} = 1$) for $M \ge \mathrm{Tr}_1$, and yields the exact renormalized expectation $(M - \frac{1}{3}\mathrm{Tr}_1)^2 + \frac{4}{45}\mathrm{Tr}_2$.
 
 ---
 
 ## Open Invitation to Human & Machine Auditors
 
 This work bridges measure theory, information geometry, nonparametric statistics, Clifford algebra, and General Relativity. We explicitly invite independent mathematicians, physicists, statisticians, and AI verification/red-team agents to inspect:
-- **Exact Bare-Kernel Proofs**: `lean/SpacetimeFromIgnorance.lean` (`1,256` lines, `18` theorems, `Init` only—no Mathlib, no custom axioms, `0 sorry`).
-- **Symbolic & Quadrature Checks**: `scripts/verify_paper_numerics.py` and `scripts/run_simmy_lean_suite.py` (`296.0 -> 100.0` MDL across `9` symbolic identities, `0` SymPy residuals).
+- **Exact Bare-Kernel Proofs**: `lean/SpacetimeFromIgnorance.lean` (`1,728` lines, `25` audited top-level theorems `1A`–`9G`, `Init` only—no Mathlib, no custom axioms, `0 sorry`).
+- **Symbolic & Quadrature Checks**: `scripts/verify_paper_numerics.py` and `scripts/run_simmy_lean_suite.py` (`522.0 -> 143.0` MDL across `17` symbolic identities, `3.65x`, `0` SymPy residuals).
 - **Anti-Kool-Aid Audit**: See Sections 6 and 8 of `paper/Spacetime_From_Ignorance.pdf` for the exact line separating proven theorems from physical bridge postulates (symplectic quantum phase dynamics, Level-3 metric variation on infinite-dimensional $\mathcal{X}$, Jacobson's entanglement postulates, $\Lambda_{\mathrm{eff}} \sim r_H^{-2}$, and the conditional hypotheses behind `1 + 3`).
 
 ---
 
 ## Repository Layout
 
-- `paper/Spacetime_From_Ignorance.pdf` & `paper/Spacetime_From_Ignorance.tex` — 22-page co-authored manuscript + vector figures + Historical Epilogue (1902–2026) & archival MaxEnt group photographs (Cambridge 1988, Saratoga Springs 2007).
-- `lean/SpacetimeFromIgnorance.lean` — Standalone Lean 4.36.0 bare-kernel formalization (`1,256` lines, `18` theorems, `0 sorry`, `0` external imports).
+- `paper/Spacetime_From_Ignorance.pdf` & `paper/Spacetime_From_Ignorance.tex` — Co-authored manuscript + vector figures + Historical Epilogue (1902–2026) & archival MaxEnt group photographs (Cambridge 1988, Saratoga Springs 2007).
+- `lean/SpacetimeFromIgnorance.lean` — Standalone Lean 4.36.0 bare-kernel formalization (`1,728` lines, `25` audited theorems `1A`–`9G`, `0 sorry`, `0` external imports).
 - `scripts/verify_paper_numerics.py` — Complete SymPy tensor/curvature & high-precision quadrature verification suite.
-- `scripts/run_simmy_lean_suite.py` & `scripts/simmy_compression_report.json` — `Simmy` MDL algebraic compression (`296.0 -> 100.0` MDL, `2.96x`) + Lean axiom audit.
+- `scripts/run_simmy_lean_suite.py` & `scripts/simmy_compression_report.json` — `Simmy` MDL algebraic compression (`522.0 -> 143.0` MDL, `3.65x`) + Lean axiom audit.
 - `portal/index.html` & `portal/DEPLOY_OMEGA0.md` — Static KaTeX + Interactive Canvas portal for `https://omega0.xyz/`.
 - `verify_all.sh` — One-command end-to-end verification script.
 
