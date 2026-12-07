@@ -101,6 +101,12 @@ PAPER_EXPRESSIONS = [
         "raw": "((3 * (3*(1/2) + 1)) / (2 * (4*(1/2) + 1))) / (3 / 2)",
         "sympy_vars": [],
     },
+    {
+        "id": "thm9E_dirac_horizon_vorticity_anomaly",
+        "name": "Dragon #2: Dirac Commutator Horizon-Kink Stokes Anomaly Cancellation Identity",
+        "raw": "(-Ma)*(Ma*(2*Mb*Pb) - 0*Mbb) + Mb*(Ma*(Ma*Pb + Mb*Pa) - 0*Mab) + Ma*Mb*(Ma*Pb - Mb*Pa)",
+        "sympy_vars": ["Ma", "Mb", "Mbb", "Mab", "Pa", "Pb"],
+    },
 ]
 
 

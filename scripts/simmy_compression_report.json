@@ -1,6 +1,6 @@
 {
   "lean_version": "Lean 4.36.0 (bare Init kernel, 0 external imports, 0 sorry)",
-  "lean_compile_seconds": 10.967,
+  "lean_compile_seconds": 10.995,
   "lean_axiom_audit": [
     "'SpacetimeFromIgnorance.theorem1A_hellinger_cone_orthogonal_split' depends on axioms: [propext, Quot.sound]",
     "'SpacetimeFromIgnorance.theorem1B_sta_volume_pseudoscalar_and_spinor_commutation' depends on axioms: [propext]",
@@ -31,11 +31,13 @@
     "'SpacetimeFromIgnorance.theorem9A_dewitt_superspace_1_plus_5_droplet_split' depends on axioms: [propext, Quot.sound]",
     "'SpacetimeFromIgnorance.theorem9B_nonseparable_global_time_hessian_split' depends on axioms: [propext, Quot.sound]",
     "'SpacetimeFromIgnorance.theorem9C_epistemic_horizon_sixfold_radial_stretch' depends on axioms: [propext, Quot.sound]",
-    "'SpacetimeFromIgnorance.theorem9D_uv_quadratic_curvature_moment_suppression' depends on axioms: [propext, Quot.sound]"
+    "'SpacetimeFromIgnorance.theorem9D_uv_quadratic_curvature_moment_suppression' depends on axioms: [propext, Quot.sound]",
+    "'SpacetimeFromIgnorance.theorem9E_dirac_horizon_kink_anomaly_and_equipotential_closure' depends on axioms: [propext,",
+    "Quot.sound]"
   ],
-  "simmy_total_mdl_before": 404.0,
-  "simmy_total_mdl_after": 127.0,
-  "simmy_overall_compression_ratio": 3.181,
+  "simmy_total_mdl_before": 432.0,
+  "simmy_total_mdl_after": 128.0,
+  "simmy_overall_compression_ratio": 3.375,
   "all_sympy_residuals_zero": true,
   "expressions": [
     {
@@ -49,7 +51,7 @@
       "mdl_after": 18.0,
       "compression_ratio": 2.944,
       "sympy_exact_zero_residual": true,
-      "elapsed": "4.706234ms"
+      "elapsed": "4.935715ms"
     },
     {
       "id": "thm2_lightcone_selfdual",
@@ -62,7 +64,7 @@
       "mdl_after": 1.0,
       "compression_ratio": 53.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "4.731185ms"
+      "elapsed": "5.90736ms"
     },
     {
       "id": "thm3_static_horizon_metric",
@@ -75,7 +77,7 @@
       "mdl_after": 22.0,
       "compression_ratio": 2.273,
       "sympy_exact_zero_residual": true,
-      "elapsed": "10.885102ms"
+      "elapsed": "11.583283ms"
     },
     {
       "id": "thm4_milne_vacuum_cancellation",
@@ -88,7 +90,7 @@
       "mdl_after": 1.0,
       "compression_ratio": 1.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "1.290194ms"
+      "elapsed": "2.011841ms"
     },
     {
       "id": "thm5_unnormalized_onshell_action",
@@ -101,7 +103,7 @@
       "mdl_after": 11.0,
       "compression_ratio": 3.909,
       "sympy_exact_zero_residual": true,
-      "elapsed": "7.553815ms"
+      "elapsed": "9.775784ms"
     },
     {
       "id": "thm5_normalized_onshell_action",
@@ -114,7 +116,7 @@
       "mdl_after": 18.0,
       "compression_ratio": 2.111,
       "sympy_exact_zero_residual": true,
-      "elapsed": "8.551486ms"
+      "elapsed": "7.441073ms"
     },
     {
       "id": "thm6_hellinger_gauss_egregium",
@@ -127,7 +129,7 @@
       "mdl_after": 9.0,
       "compression_ratio": 3.556,
       "sympy_exact_zero_residual": true,
-      "elapsed": "2.965214ms"
+      "elapsed": "4.384886ms"
     },
     {
       "id": "thm6_jacobson_area_variation",
@@ -140,7 +142,7 @@
       "mdl_after": 11.0,
       "compression_ratio": 1.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "3.24511ms"
+      "elapsed": "2.467713ms"
     },
     {
       "id": "thm8_hellinger_subsphere_deficit",
@@ -153,7 +155,7 @@
       "mdl_after": 9.0,
       "compression_ratio": 1.667,
       "sympy_exact_zero_residual": true,
-      "elapsed": "1.91362ms"
+      "elapsed": "3.072598ms"
     },
     {
       "id": "thm9A_dewitt_superspace_cone_split",
@@ -166,7 +168,7 @@
       "mdl_after": 1.0,
       "compression_ratio": 60.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "5.780282ms"
+      "elapsed": "7.725794ms"
     },
     {
       "id": "thm9C_epistemic_horizon_radial_stretch",
@@ -179,7 +181,7 @@
       "mdl_after": 12.0,
       "compression_ratio": 2.833,
       "sympy_exact_zero_residual": true,
-      "elapsed": "3.588071ms"
+      "elapsed": "2.704912ms"
     },
     {
       "id": "thm9D_uv_gray_weyl_reduction",
@@ -192,7 +194,7 @@
       "mdl_after": 11.0,
       "compression_ratio": 1.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "3.313069ms"
+      "elapsed": "3.787614ms"
     },
     {
       "id": "thm9D_uv_moment_suppression_ratio",
@@ -205,8 +207,21 @@
       "mdl_after": 3.0,
       "compression_ratio": 1.0,
       "sympy_exact_zero_residual": true,
-      "elapsed": "1.957337ms"
+      "elapsed": "1.039396ms"
+    },
+    {
+      "id": "thm9E_dirac_horizon_vorticity_anomaly",
+      "name": "Dragon #2: Dirac Commutator Horizon-Kink Stokes Anomaly Cancellation Identity",
+      "raw": "(-Ma)*(Ma*(2*Mb*Pb) - 0*Mbb) + Mb*(Ma*(Ma*Pb + Mb*Pa) - 0*Mab) + Ma*Mb*(Ma*Pb - Mb*Pa)",
+      "compressed_plain": "0",
+      "compressed_latex": "0",
+      "where": [],
+      "mdl_before": 28.0,
+      "mdl_after": 1.0,
+      "compression_ratio": 28.0,
+      "sympy_exact_zero_residual": true,
+      "elapsed": "1.502046ms"
     }
   ],
-  "total_suite_seconds": 11.254
+  "total_suite_seconds": 11.298
 }
