@@ -77,6 +77,30 @@ PAPER_EXPRESSIONS = [
         "raw": "(d * (d - 1) / 4) - (d^2 / 8) - (1 / 2) * 0",
         "sympy_vars": ["d"],
     },
+    {
+        "id": "thm9A_dewitt_superspace_cone_split",
+        "name": "DeWitt (1,5) Superspace Volume-vs-Shear Orthogonal Cancellation",
+        "raw": "((2*u + 3*s1) + (2*u + 3*s2) + (2*u - 3*s1 - 3*s2))^2 - ((2*u + 3*s1)^2 + (2*u + 3*s2)^2 + (2*u - 3*s1 - 3*s2)^2) - (24*u^2 - 18*s1^2 - 18*s1*s2 - 18*s2^2)",
+        "sympy_vars": ["u", "s1", "s2"],
+    },
+    {
+        "id": "thm9C_epistemic_horizon_radial_stretch",
+        "name": "Epistemic Horizon g_00 * g_rr Departure from Vacuum de Sitter Reciprocity",
+        "raw": "(1 - 2*Phi0 - r^2/2) * (1 + (12 * (r/2)^2)/(1 - 2*Phi0 - r^2/2))",
+        "sympy_vars": ["Phi0", "r"],
+    },
+    {
+        "id": "thm9D_uv_gray_weyl_reduction",
+        "name": "4D Droplet O(r^4) Gray Normal-Coordinate Reduction modulo Gauss-Bonnet",
+        "raw": "5*R^2 + 8*(C2/2 + R^2/3) - 3*(G4 + 4*(C2/2 + R^2/3) - R^2) + 3*G4",
+        "sympy_vars": ["R", "C2", "G4"],
+    },
+    {
+        "id": "thm9D_uv_moment_suppression_ratio",
+        "name": "4D Self-Dual Droplet (nu=1/2) to Gibbs (nu->0) Quadratic-Curvature Moment Ratio",
+        "raw": "((3 * (3*(1/2) + 1)) / (2 * (4*(1/2) + 1))) / (3 / 2)",
+        "sympy_vars": [],
+    },
 ]
 
 
