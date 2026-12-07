@@ -1698,6 +1698,117 @@ theorem theorem9G_dragon1_compact_hellinger_trace_class_selfdual_stability
   have hNonneg : 0 ≤ (3 * M - Tr1) * (3 * M - Tr1) := int_sq_nonneg (3 * M - Tr1)
   omega
 
+/-- Positive-definite Pauli/Dirac involution `Ψ^⋆ := γ₀ Ψ̃ γ₀` on the 8-dimensional even
+    spinor subalgebra `Cl⁺(1, 3) ≅ Cl(3, 0)` (`arXiv:physics/9808010`, Eq. 10 & 17). -/
+def staEvenAdj (A : STA16) : STA16 :=
+  { c0  :=  A.c0,  c3  :=  A.c3,  c5  :=  A.c5,  c9  :=  A.c9,
+    c6  := -A.c6,  c10 := -A.c10, c12 := -A.c12, c15 := -A.c15 }
+
+def staEvenBasis : Nat → STA16
+  | 0 => { c0  := 1 }
+  | 1 => { c3  := 1 }
+  | 2 => { c5  := 1 }
+  | 3 => { c6  := 1 }
+  | 4 => { c9  := 1 }
+  | 5 => { c10 := 1 }
+  | 6 => { c12 := 1 }
+  | _ => { c15 := 1 }
+
+def staJordan2 (A B : STA16) : STA16 :=
+  staAdd (staMul A B) (staMul B A)
+
+def staScale (c : Int) (A : STA16) : STA16 :=
+  STA16.ofFn (fun i => c * A.get i)
+
+def checkEvenOrthonormalAndSkewI : Bool :=
+  let idxs := [0, 1, 2, 3, 4, 5, 6, 7]
+  idxs.all (fun j =>
+    idxs.all (fun k =>
+      let Ej := staEvenBasis j
+      let Ek := staEvenBasis k
+      let gram := (staMul (staEvenAdj Ej) Ek).c0
+      let expectedGram : Int := if j == k then 1 else 0
+      let skewSum :=
+        (staMul (staEvenAdj Ej) (staMul staI Ek)).c0 +
+        (staMul (staEvenAdj Ek) (staMul staI Ej)).c0
+      (gram == expectedGram) && (skewSum == 0)))
+
+/-- **Theorem 9H (`arXiv:physics/9808010` — Non-Commuting Clifford Schrödinger Unitarity, Gauge & Bimodule Split)**:
+    Auditing the non-commuting Clifford-valued partial-truth dynamics of `arXiv:physics/9808010`:
+    1. **Positive-Definite `8D` Spinor Hilbert Space & Skew-Adjoint `I` (Eqs. 17 & 103)**:
+       Across all `8 × 8 = 64` basis pairs of `Cl⁺(1, 3)`, `<E_j^⋆ E_k>₀ = δ_{jk}` and
+       `<E_j^⋆ (I E_k)>₀ + <E_k^⋆ (I E_j)>₀ = 0` (`I^⋆ = -I`, guaranteeing norm conservation
+       `d/dt ‖Ψ‖² = 0` for any self-adjoint linear generator commuting with `I`).
+    2. **Local `U(1)_I` Gauge Covariance Selects `Eq. (104*)` over Printed `Eq. (104)`**:
+       For local `U(1)_I` phase rotations `U_x = c_x + s_x I` and `U_y = c_y + s_y I`, the
+       infinitesimal `Eq. (102)` Jordan derivative `H(x,y)Ψ(y) + Ψ(y)H(x,y)` (`Eq. 104*`) transforms
+       with exact phase `(c_y + s_y I)(c_x + s_x I)(c_y - s_y I) = (c_y² + s_y²)(c_x + s_x I)`,
+       whereas printed `Eq. (104)` (`Ψ(y)H(y,x)`) flips sign at `U_x = 1, U_y = I` (`I · I · 1 ≠ 1`).
+    3. **Finite-Time Jordan Non-Associativity (`Theorem 3`, Eq. 40) & Bimodule Rotational Split**:
+       Finite-time Jordan composition fails associativity on `Cl⁺(1, 3)` (`u = v = γ₀γ₁, w = γ₀γ₂`),
+       requiring `Eq. (102)` to be applied infinitesimally (`dt → 0`). Moreover, under a spatial
+       rotation rotor `S = 1 + γ₁γ₂` (`S S^⋆ = 2`), left spacetime action `(S H S^⋆)(S Ψ) = 2 S (H Ψ)`
+       is rotationally covariant while right spacetime action `(S Ψ)(S H S^⋆) ≠ 2 S (Ψ H)` breaks
+       3D rotational covariance — explaining why external spacetime spin operators act on the left
+       of `Ψ` while internal/Dirac-Hestenes phase generators (`γ₂γ₁`, `γ₀`) act on the right. -/
+theorem theorem9H_unreal_probabilities_clifford_schrodinger_audit
+    (cx sx cy sy : Int) :
+    let re104Star := (cy * cx - sy * sx) * cy + (cy * sx + sy * cx) * sy
+    let im104Star := (cy * sx + sy * cx) * cy - (cy * cx - sy * sx) * sy
+    let normUySq  := cy * cy + sy * sy
+    let u := staEvenBasis 1
+    let w := staEvenBasis 2
+    let S : STA16 := { c0 := 1, c6 := 1 }
+    let Hrot := staMul (staMul S u) (staEvenAdj S)
+    let Psirot := staMul S w
+    checkEvenOrthonormalAndSkewI = true ∧
+    re104Star = cx * normUySq ∧
+    im104Star = sx * normUySq ∧
+    staMul staI (staMul staI staOne) ≠ staOne ∧
+    staJordan2 (staJordan2 u u) w ≠ staJordan2 u (staJordan2 u w) ∧
+    staMul Hrot Psirot = staScale 2 (staMul S (staMul u w)) ∧
+    staMul Psirot Hrot ≠ staScale 2 (staMul S (staMul w u)) := by
+  dsimp only
+  have hRe :
+      (cy * cx - sy * sx) * cy + (cy * sx + sy * cx) * sy =
+      cx * (cy * cy + sy * sy) := by
+    rw [Int.sub_mul, Int.add_mul, Int.mul_add cx (cy * cy) (sy * sy)]
+    have a1 : (cy * cx) * cy = cx * (cy * cy) := by
+      calc (cy * cx) * cy
+          = (cx * cy) * cy := by rw [Int.mul_comm cy cx]
+        _ = cx * (cy * cy) := Int.mul_assoc cx cy cy
+    have a2 : (sy * sx) * cy = (cy * sx) * sy := by
+      calc (sy * sx) * cy
+          = cy * (sy * sx) := Int.mul_comm (sy * sx) cy
+        _ = cy * (sx * sy) := by rw [Int.mul_comm sy sx]
+        _ = (cy * sx) * sy := (Int.mul_assoc cy sx sy).symm
+    have a3 : (sy * cx) * sy = cx * (sy * sy) := by
+      calc (sy * cx) * sy
+          = (cx * sy) * sy := by rw [Int.mul_comm sy cx]
+        _ = cx * (sy * sy) := Int.mul_assoc cx sy sy
+    rw [a1, a2, a3]
+    omega
+  have hIm :
+      (cy * sx + sy * cx) * cy - (cy * cx - sy * sx) * sy =
+      sx * (cy * cy + sy * sy) := by
+    rw [Int.add_mul, Int.sub_mul, Int.mul_add sx (cy * cy) (sy * sy)]
+    have b1 : (cy * sx) * cy = sx * (cy * cy) := by
+      calc (cy * sx) * cy
+          = (sx * cy) * cy := by rw [Int.mul_comm cy sx]
+        _ = sx * (cy * cy) := Int.mul_assoc sx cy cy
+    have b2 : (sy * cx) * cy = (cy * cx) * sy := by
+      calc (sy * cx) * cy
+          = cy * (sy * cx) := Int.mul_comm (sy * cx) cy
+        _ = cy * (cx * sy) := by rw [Int.mul_comm sy cx]
+        _ = (cy * cx) * sy := (Int.mul_assoc cy cx sy).symm
+    have b3 : (sy * sx) * sy = sx * (sy * sy) := by
+      calc (sy * sx) * sy
+          = (sx * sy) * sy := by rw [Int.mul_comm sy sx]
+        _ = sx * (sy * sy) := Int.mul_assoc sx sy sy
+    rw [b1, b2, b3]
+    omega
+  refine ⟨by decide, hRe, hIm, by decide, by decide, by decide, by decide⟩
+
 end SpacetimeFromIgnorance
 
 /-! ## Kernel Axiom Audit: Verify Zero `sorryAx` and Zero Custom Axioms -/
@@ -1726,3 +1837,4 @@ end SpacetimeFromIgnorance
 #print axioms SpacetimeFromIgnorance.theorem9E_dirac_horizon_kink_anomaly_and_equipotential_closure
 #print axioms SpacetimeFromIgnorance.theorem9F_dragon1_dewitt_fiber_d4_and_popperian_gauge_quotient
 #print axioms SpacetimeFromIgnorance.theorem9G_dragon1_compact_hellinger_trace_class_selfdual_stability
+#print axioms SpacetimeFromIgnorance.theorem9H_unreal_probabilities_clifford_schrodinger_audit

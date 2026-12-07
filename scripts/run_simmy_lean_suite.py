@@ -125,6 +125,12 @@ PAPER_EXPRESSIONS = [
         "raw": "45*M^2 - 30*M*(l1 + l2) + 9*(l1^2 + l2^2) + 10*l1*l2 - (5*(3*M - l1 - l2)^2 + 4*(l1^2 + l2^2))",
         "sympy_vars": ["M", "l1", "l2"],
     },
+    {
+        "id": "thm9H_unreal_prob_gauge_covariance",
+        "name": "physics/9808010 Eq. (104*): Non-Commuting Clifford Jordan-Schrodinger Local U(1)_I Gauge Covariance",
+        "raw": "((cy*cx - sy*sx)*cy + (cy*sx + sy*cx)*sy) - cx*(cy^2 + sy^2)",
+        "sympy_vars": ["cx", "sx", "cy", "sy"],
+    },
 ]
 
 
