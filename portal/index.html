@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ω₀ · Carlos C. Rodríguez — Portal of Bounded Ignorance, Inference Geometry &amp; Spacetime</title>
-  <meta name="description" content="Research portal of Carlos C. Rodríguez: The Geometric Theory of Ignorance, The Unnormalized Droplet, Emergent Spacetime &amp; Hilbert Action, Simmy MDL Superoptimization, and the omega8008 Archive (1989–2026)." />
+  <title>Ω₀ · Carlos C. Rodríguez — Epistemic Time, Causal Horizons &amp; Unnormalized Ignorance</title>
+  <meta name="description" content="Research portal of Carlos C. Rodríguez: Epistemic Time, Causal Horizons, and Computation from Unnormalized Ignorance, Simmy MDL Superoptimization, GitHub Repositories, and the omega8008 Archive (1986–2026)." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
@@ -431,6 +431,43 @@
     .archive-title { font-weight: 600; color: var(--bg-ink); }
     .archive-note { font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 0.15rem; }
     .archive-links { display: flex; gap: 0.7rem; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+    .repo-list {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .repo-item {
+      padding: 0.95rem 1.35rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .repo-item:last-child { border-bottom: none; }
+    .repo-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-decoration: none;
+      margin-right: 0.55rem;
+    }
+    .repo-name:hover { text-decoration: underline; }
+    .repo-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      background: #f3efe4;
+      color: var(--bg-ink);
+      border: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
 
     footer {
       background: var(--bg-ink);
@@ -579,12 +616,12 @@
       </a>
       <div class="nav-links">
         <a href="#primer">9-Coin &amp; 2D Primer</a>
-        <a href="#lab">4D Spacetime Lab</a>
+        <a href="#lab">4D Lightcone Lab</a>
         <a href="#theories">2026 Theories &amp; Lean Proofs</a>
-        <a href="#equations">The Four Bridges</a>
+        <a href="#repos">GitHub Repos</a>
         <a href="#archive">omega8008 Archive (1986–2025)</a>
         <a href="#history">MaxEnt History</a>
-        <a href="https://github.com/zeugirdoR" target="_blank" rel="noopener">GitHub @zeugirdoR</a>
+        <a href="https://github.com/zeugirdoR" target="_blank" rel="noopener">@zeugirdoR</a>
       </div>
     </div>
   </nav>
@@ -592,15 +629,15 @@
   <header class="hero">
     <div class="hero-inner">
       <div>
-        <span class="eyebrow">The Geometric Theory of Ignorance · 1989 → 2026</span>
-        <h1>Spacetime, Causal Horizons, and Computation from Unnormalized Ignorance</h1>
+        <span class="eyebrow">The Geometric Theory of Ignorance · 1986 → 2026</span>
+        <h1>Epistemic Time, Causal Horizons, and Computation from Unnormalized Ignorance</h1>
         <p class="hero-lead">
           Welcome to the new <strong>Ω₀</strong> research portal—succeeding the original 1993 <code>omega.albany.edu:8008</code> server. Here we explore what happens when finite measures are left <em>unnormalized</em> under bounded surprise: causal lightcones, static horizons, the Einstein–Hilbert curvature cost, zero-multiplication <code>1.58-bit</code> ternary inference, and machine-certified mathematics in Lean&nbsp;4.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#primer">Start Here: 9 Coins &amp; 2D Surfaces</a>
           <a class="btn btn-outline" href="https://github.com/zeugirdoR/spacetime-from-ignorance/raw/main/paper/Spacetime_From_Ignorance.pdf">Read New Paper (PDF)</a>
-          <a class="btn btn-outline" href="https://github.com/zeugirdoR/spacetime-from-ignorance" target="_blank" rel="noopener">Lean 4 + Simmy Repo</a>
+          <a class="btn btn-outline" href="#repos">GitHub Repositories</a>
           <a class="btn btn-outline" href="https://omega0.xyz/omega8008/">Classic omega8008 Directory</a>
         </div>
       </div>
@@ -986,12 +1023,225 @@
       </div>
     </section>
 
+    <!-- GITHUB REPOSITORIES UNDER ZEUGIRDOR -->
+    <section id="repos" style="margin-bottom: 3.4rem;">
+      <div class="section-header">
+        <h2>Open-Source Research Repositories (<a href="https://github.com/zeugirdoR" target="_blank" rel="noopener"><code>github.com/zeugirdoR</code></a>)</h2>
+        <p>
+          Complete public repositories pairing Theory of Ignorance (<code>TOI</code>) geometry, standalone Lean&nbsp;4 proofs, <code>Simmy</code> MDL engines, and pre-registered GH200 GPU campaigns (TACC Vista &amp; NCSA DeltaAI).
+        </p>
+      </div>
+
+      <div class="repo-list">
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/spacetime-from-ignorance" target="_blank" rel="noopener">zeugirdoR/spacetime-from-ignorance</a>
+            <span class="repo-tag">Lean 4.36.0 · 0 sorry</span>
+            <span class="archive-note">Epistemic time, emergent \((1,d)\) Lorentzian lightcones, static Empirical Bayes causal horizons, and the Einstein–Hilbert action from unnormalized bounded ignorance—with 26 bare-kernel Lean 4 theorems, SymPy quadrature checks, and this <code>omega0.xyz</code> portal.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/spacetime-from-ignorance" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://github.com/zeugirdoR/spacetime-from-ignorance/raw/main/paper/Spacetime_From_Ignorance.pdf">PDF</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/droplet-lightcone" target="_blank" rel="noopener">zeugirdoR/droplet-lightcone</a>
+            <span class="repo-tag">Lightcone &amp; 1.58-Bit</span>
+            <span class="archive-note">The Unnormalized Droplet Lightcone: Lean 4 kernel proofs, relativistic natural gradients immune to quadratic step blowup, zero-multiplication ternary BitNets (208k-hour NYISO &amp; ERCOT battery arbitrage), and Plonky3 <code>Poseidon2</code> AVX2 superoptimization.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/droplet-lightcone" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/simplification" target="_blank" rel="noopener">zeugirdoR/simplification</a>
+            <span class="repo-tag">Simmy &amp; Meta-Simmy</span>
+            <span class="archive-note">Universal Rissanen two-part MDL simplification and Theory of Ignorance annealing in Rust + Python across symbolic algebra, formal proofs, circuits, physics invariants, and synthetic biology.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/simplification" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/vista-mountain-pass" target="_blank" rel="noopener">zeugirdoR/vista-mountain-pass</a>
+            <span class="repo-tag">GH200 + Lean 4 STA</span>
+            <span class="archive-note">Parallel “Society of Mathematicians” running on TACC Vista GH200 GPUs coupled to a reflective Lean 4 Space-Time Algebra (<code>STA</code>) kernel to discover short algebraic identities across high-complexity barriers.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/vista-mountain-pass" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/epistemic-short-sequence" target="_blank" rel="noopener">zeugirdoR/epistemic-short-sequence</a>
+            <span class="repo-tag">Lean 4 · Maxwell–Dirac</span>
+            <span class="archive-note">Lean 4 certification of the TOI Droplet short sequence, the continuous Information Metric volume element, and discrete Maxwell–Dirac–Hestenes Clifford structure.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/epistemic-short-sequence" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/droplet-lwe" target="_blank" rel="noopener">zeugirdoR/droplet-lwe</a>
+            <span class="repo-tag">Lattice Crypto</span>
+            <span class="archive-note">Bounded Information Geometry (The Droplet) applied to hybrid lattice cryptanalysis, Ternary-LWE noise horizons, and Information-Minkowski security barriers.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/droplet-lwe" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/zeta-weibull-evt" target="_blank" rel="noopener">zeugirdoR/zeta-weibull-evt</a>
+            <span class="repo-tag">Number Theory &amp; EVT</span>
+            <span class="archive-note">Declustered Extreme Value Theory, finite-conductor Weibull walls, and arithmetic excess across random unitary matrices \(U(N)\), Riemann \(\zeta(\tfrac{1}{2}+it)\), and open-GRH \(\mathrm{GL}(2)\) \(L\)-functions.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/zeta-weibull-evt" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/TOI-droplet" target="_blank" rel="noopener">zeugirdoR/TOI-droplet</a>
+            <span class="repo-tag">AI Alignment &amp; OOD</span>
+            <span class="archive-note">Foundation-model alignment certification and OOD detection via the Droplet depth certificate \(I_\delta\): separates emergently misaligned fine-tunes from benign ones across 7B–32B models (with full falsification ledger at 0.5B–1B and SLT trajectories).</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/TOI-droplet" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/SLT" target="_blank" rel="noopener">zeugirdoR/SLT</a>
+            <span class="repo-tag">Singular Learning</span>
+            <span class="archive-note">Singular Learning Theory under compact Droplet priors: RLCT estimators, finite-scale singular-expansion corrections (cutting RLCT RMSE by 27–45%), and reproducible NCSA DeltaAI benchmarks.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/SLT" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/creative-diffusion" target="_blank" rel="noopener">zeugirdoR/creative-diffusion</a>
+            <span class="repo-tag">Grokking &amp; Tails</span>
+            <span class="archive-note">Extreme-value atlas of neural learning dynamics: universal Weibull convergence walls, triply conditional heavy gradient noise, and bounded grokking incubation across a 64-seed ensemble.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/creative-diffusion" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/droplet-diffusion" target="_blank" rel="noopener">zeugirdoR/droplet-diffusion</a>
+            <span class="repo-tag">Molecular Diffusion</span>
+            <span class="archive-note">Generative 3D molecular design by score-based and Langevin diffusion built on an invariant information-geometric Droplet foundation.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/droplet-diffusion" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/wall-tail-selection" target="_blank" rel="noopener">zeugirdoR/wall-tail-selection</a>
+            <span class="repo-tag">Pre-Registered Audit</span>
+            <span class="archive-note">Pre-registered held-out benchmark of wall-tail and singular-crossover model selection across 172,032 datasets, transparently reporting boundary-Laplace evidence repair alongside negative predictive-selection results.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/wall-tail-selection" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/qm9-sota" target="_blank" rel="noopener">zeugirdoR/qm9-sota</a>
+            <span class="repo-tag">QM9 + PGA</span>
+            <span class="archive-note">Quantum-chemical property prediction on QM9 combining bounded-information Droplet losses, Projective Geometric Algebra (<code>PGA</code>), equivariance, and Cauchy–Binet volume approximations.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/qm9-sota" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/QM9_project" target="_blank" rel="noopener">zeugirdoR/QM9_project</a>
+            <span class="repo-tag">Motor Algebra</span>
+            <span class="archive-note">Clifford Motor Algebra representations and rigid-motion equivariant architectures for 3D molecular modeling on the QM9 dataset.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/QM9_project" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/ig_tracker" target="_blank" rel="noopener">zeugirdoR/ig_tracker</a>
+            <span class="repo-tag">arXiv:2603.13613</span>
+            <span class="archive-note">Reference implementation and heavy-outlier tracking benchmarks for <em>Robust Sequential Tracking via Bounded Information Geometry</em>.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/ig_tracker" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://arxiv.org/abs/2603.13613" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/ricci-flow-tokenization" target="_blank" rel="noopener">zeugirdoR/ricci-flow-tokenization</a>
+            <span class="repo-tag">arXiv:2603.10054</span>
+            <span class="archive-note">Sequence tokenization via discrete Ricci curvature and geometric flow across statistical transition graphs.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/ricci-flow-tokenization" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://arxiv.org/abs/2603.10054" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/cic_tokenizer" target="_blank" rel="noopener">zeugirdoR/cic_tokenizer</a>
+            <span class="repo-tag">CIC Volume</span>
+            <span class="archive-note">Vocabulary segmentation and information-volume quantization driven by the Curvature Information Criterion (<code>CIC</code>).</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/cic_tokenizer" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="repo-item">
+          <div>
+            <a class="repo-name" href="https://github.com/zeugirdoR/peaky-stan" target="_blank" rel="noopener">zeugirdoR/peaky-stan</a>
+            <span class="repo-tag">Priors &amp; MCMC</span>
+            <span class="archive-note">Stan/MCMC demonstration showing how naive coordinate-uniform parameter priors inject spurious information on curved statistical manifolds.</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://github.com/zeugirdoR/peaky-stan" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- COMPLETE OMEGA8008 ARCHIVE -->
     <section id="archive">
       <div class="section-header">
-        <h2>The <code>omega8008</code> Heritage Archive (1989–2025)</h2>
+        <h2>The <code>omega8008</code> Heritage Archive (1986–2025)</h2>
         <p>
-          All original papers, MaxEnt lectures, DjVu scans, and notebooks hosted under <a href="https://omega0.xyz/omega8008/">omega0.xyz/omega8008/</a> remain permanently preserved at their exact URLs.
+          All original papers, MaxEnt lectures, archival PDFs, and notebooks hosted under <a href="https://omega0.xyz/omega8008/">omega0.xyz/omega8008/</a> remain permanently preserved at their exact URLs.
         </p>
       </div>
 
@@ -1129,15 +1379,27 @@
 
         <div class="archive-item" data-cat="ignorance">
           <div>
-            <span class="archive-year">1986–96</span>
-            <span class="archive-title">Understanding Ignorance (Seattle MaxEnt), Metrics Induced by the Kullback Number, From Euclid to Entropy &amp; Bayesian Robustness</span>
-            <span class="archive-note">Seattle 1986–87 foundations (consecutive with Rissanen &amp; Skilling), Cambridge 1988 continuous Information Riemannian volume element, and scalar-field priors.</span>
+            <span class="archive-year">1989–96</span>
+            <span class="archive-title">The Metrics Induced by the Kullback Number, Entropic Priors, From Euclid to Entropy &amp; Bayesian Robustness</span>
+            <span class="archive-note">Cambridge 1988 continuous Information Riemannian volume element, projective cross-ratios on curved statistical manifolds, and scalar-field priors.</span>
           </div>
           <div class="archive-links">
-            <a href="https://omega0.xyz/omega8008/metrics.djvu">metrics.djvu (1989)</a>
+            <a href="https://omega0.xyz/omega8008/metrics.pdf">metrics.pdf (1989)</a>
             <a href="https://omega0.xyz/omega8008/entpriors.pdf">Entropic Priors</a>
             <a href="https://omega0.xyz/omega8008/euclid.pdf">Euclid to Entropy</a>
             <a href="https://omega0.xyz/omega8008/robust.pdf">Robustness</a>
+          </div>
+        </div>
+
+        <div class="archive-item" data-cat="ignorance">
+          <div>
+            <span class="archive-year">1986</span>
+            <span class="archive-title">Understanding Ignorance (Original Jan 1986 Manuscript &amp; Seattle MaxEnt Foundations)</span>
+            <span class="archive-note">Where the program began (published consecutive with Rissanen &amp; Skilling, Kluwer Vol. 1, 1988): \(\lim_{I \to I_0}(\text{Bayesian}) = \text{Frequentist}\), self-similarity equation \(M(x) = \theta M(x/\mu)\), unique convex-tail resolution \(p^* = 1/3\) (\(M(x) \propto x^{-2}\)) of the Two-Envelope paradox, and fractal dimension \(D = 2\).</span>
+          </div>
+          <div class="archive-links">
+            <a href="https://omega0.xyz/omega8008/ig.pdf">ig.pdf (Typeset PDF)</a>
+            <a href="https://omega0.xyz/omega8008/Understanding_Ignorance_1986.pdf">1986 Original Scan (PDF)</a>
           </div>
         </div>
 
@@ -1192,12 +1454,13 @@
             <a href="figures/maxent1988_cambridge.jpg" target="_blank" rel="noopener">
               <img src="figures/maxent1988_cambridge.jpg" alt="8th MaxEnt Workshop at St. John's College, Cambridge (August 1-5, 1988)" style="width:100%; border-radius:8px; margin:0.45rem 0 0.75rem; border:1px solid var(--border-subtle);" />
             </a>
-            <p>Where C.C.R. introduced the continuous Information Riemannian volume element alongside Skilling &amp; Gull's discrete <code>MemSys</code> entropic factor. Official key: <strong>#15 Carlos Rodríguez</strong> (4th row from bottom, far left), <strong>#31 Myron Tribus</strong>, <strong>#39 David Hestenes</strong> (\(\mathrm{STA}\)), <strong>#53 Jacob Bekenstein</strong>, and front row <strong>#71 Gary Erickson</strong>, <strong>#72 Larry Bretthorst</strong>, <strong>#73 Tom Grandy</strong>, <strong>#74 C. Ray Smith</strong>, <strong>#75 Steve Gull</strong>, <strong>#78 John Skilling</strong>, and <strong>#79 Edwin T. Jaynes</strong>.</p>
+            <p>Following <em>Understanding Ignorance</em> (Jan 1986 / Seattle MaxEnt, published consecutive with Rissanen &amp; Skilling), C.C.R. introduced the continuous Information Riemannian volume element at Cambridge alongside Skilling &amp; Gull's discrete <code>MemSys</code> entropic factor. Official key: <strong>#15 Carlos Rodríguez</strong> (4th row from bottom, far left), <strong>#31 Myron Tribus</strong>, <strong>#39 David Hestenes</strong> (\(\mathrm{STA}\)), <strong>#53 Jacob Bekenstein</strong>, and front row <strong>#71 Gary Erickson</strong>, <strong>#72 Larry Bretthorst</strong>, <strong>#73 Tom Grandy</strong>, <strong>#74 C. Ray Smith</strong>, <strong>#75 Steve Gull</strong>, <strong>#78 John Skilling</strong>, and <strong>#79 Edwin T. Jaynes</strong>.</p>
           </div>
           <div class="card-links">
             <a href="figures/maxent1988_cambridge.jpg">Full Photo</a>
             <a href="figures/maxent1988_cambridge_key.png">Official Name Key (#1–#88)</a>
-            <a href="https://omega0.xyz/omega8008/metrics.djvu">metrics.djvu</a>
+            <a href="https://omega0.xyz/omega8008/ig.pdf">Understanding Ignorance (PDF)</a>
+            <a href="https://omega0.xyz/omega8008/metrics.pdf">metrics.pdf</a>
           </div>
         </article>
 
