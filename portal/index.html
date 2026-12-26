@@ -759,9 +759,9 @@
             </div>
 
             <div class="primer-callout gold" style="margin-top:0.95rem;">
-              <h4>Why Banach-Dual Pairing (Joint Chain Rule) &amp; Why Unnormalized \((t, m)\) Is a Saddle</h4>
+              <h4>Why Off-Diagonal \(\langle\Pi\mid D\mid\Pi_0\rangle\) (Joint Chain Rule) &amp; Why Unnormalized \((t, m)\) Is a Saddle</h4>
               <p style="margin-bottom:0.4rem;">
-                <strong>1. Banach-Dual Pairing vs. Naive Linear:</strong> By the exact joint Chain Rule of \(I_{1/2}\) on \(\mathcal{X}\times\mathcal{M}\) (1910 Riesz \(L^p\) duality in the Neveu cone \(\mathcal{L}_{1/2}\)), conditional data divergence pairs \(D_m\) with \(2\sqrt{\eta_m}\) rather than \(\eta_m\), moving \(-\frac{n}{2}D_m\) into the <em>numerator</em> \(\eta^*_m = [1 - \frac{n}{2}D_m]_+^2\). Naive linear \(\sum D_m\eta_m\) breaks the Chain Rule and traps \(+\frac{n}{2}D_m\) in the denominator \((1 + \frac{n}{2}D_m)^{-2} > 0\), staying positive even if \(100\%\) of flips land on Edge!
+                <strong>1. Off-Diagonal Chain-Rule Pairing vs. Diagonal Expectation:</strong> In the Neveu cone \(\mathcal{L}_{1/2}\), ordinary expectation is the <em>diagonal</em> sandwich \(\langle\Pi\mid D\mid\Pi\rangle \propto \sum D_m\eta_m\), whereas the exact joint Chain Rule of \(I_{1/2}\) on \(\mathcal{X}\times\mathcal{M}\) contributes the <em>off-diagonal</em> transition element \(\langle\Pi\mid D\mid\Pi_0\rangle\) pairing \(D_m\) with \(2\sqrt{\eta_m\pi_0}\), moving \(-\frac{n}{2}D_m\) into the <em>numerator</em> \(\eta^*_m = [1 - \frac{n}{2}D_m]_+^2\). Constraining the diagonal average \(\sum D_m\eta_m\) breaks the Chain Rule and traps \(+\frac{n}{2}D_m\) in the denominator \((1 + \frac{n}{2}D_m)^{-2} > 0\), staying positive even if \(100\%\) of flips land on Edge!
               </p>
               <p>
                 <strong>2. Horse Saddle \((+, -)\) vs. Cereal Bowl \((+, +)\):</strong> Keeping scale \(t > 0\) free gives \(F_{1/2}(t,m) = \frac{1}{2}t^2 N_m^2\), curving <strong>UP</strong> (\(+1\)) along \(t\) and <strong>DOWN</strong> (\(-\kappa t^2\)) across the coins—a <em>horse saddle</em> whose zero-curvature diagonals are the \(1+1\) lightcone (pinching shut as \(1/\sqrt{n} \to 0\)). Gibbs's \(-\ln(t e^{-nD_m}) = -\ln t + nD_m\) bends both upward into a \((+, +)\) bowl.
