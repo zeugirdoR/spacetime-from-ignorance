@@ -677,7 +677,7 @@
           <span class="tag">Radius-2 Quarter-Circle \(\Psi(\phi) = (2\cos\phi, 2\sin\phi)\)</span>
           <span class="tag tag-lean">Horse Saddle \((+, -)\) vs. Gibbs Bowl \((+, +)\)</span>
         </div>
-        <h3 style="font-size:1.38rem; color:var(--bg-ink); margin-bottom:0.45rem;">Nine Biased Coins on \(\phi \in (0, \pi/2)\): Escort Horizons, \(n \to \infty\) Freezing &amp; Surviving Evidence</h3>
+        <h3 style="font-size:1.38rem; color:var(--bg-ink); margin-bottom:0.45rem;">Nine Biased Coins on \(\phi \in (0, \pi/2)\): Droplet Horizons, \(n \to \infty\) Freezing &amp; Surviving Evidence</h3>
         <p style="font-size:0.93rem; color:var(--text-muted); margin-bottom:1.1rem; max-width:980px;">
           Write a coin's probabilities as \(p_\phi(0)=\cos^2\phi\), \(p_\phi(1)=\sin^2\phi\) for \(\phi \in (0, \pi/2)\). On the radius-\(2\) Hellinger circle \(\Psi(\phi) = (2\cos\phi, 2\sin\phi)\), the Information Metric is constant (\(g(\phi)=4\), arc element \(d\Omega_g = 2\,d\phi\), total length \(\pi\)). Slicing \((0^\circ, 90^\circ)\) into \(9\) equal \(10^\circ\) bins (\(\phi_m = 5^\circ, 15^\circ, \dots, 85^\circ\), \(\Delta\Omega = \pi/9 \approx 0.3491\)) lets you check every equation on a napkin—including what happens when a real coin occasionally lands on its <strong>Edge</strong> with probability \(\varepsilon \in [0, 1]\), lifting \(\Psi_{\mathrm{obs}} = (2\sqrt{1-\varepsilon}\cos\phi_{\mathrm{obs}},\, 2\sqrt{1-\varepsilon}\sin\phi_{\mathrm{obs}},\, 2\sqrt{\varepsilon})\) off the model equator.
         </p>
@@ -701,7 +701,7 @@
                     <th>Bias \(\theta_m\)</th>
                     <th>Chord Gap \(D_m\)</th>
                     <th>Margin \(N_m\)</th>
-                    <th>Escort \(\eta^*_m\)</th>
+                    <th>Droplet \(\eta^*_m\)</th>
                     <th>Naive \((1+\tfrac{n}{2}D_m)^{-2}\)</th>
                   </tr>
                 </thead>
@@ -759,9 +759,9 @@
             </div>
 
             <div class="primer-callout gold" style="margin-top:0.95rem;">
-              <h4>Why Escort Expectation &amp; Why Unnormalized \((t, m)\) Is a Saddle</h4>
+              <h4>Why Banach-Dual Pairing (Joint Chain Rule) &amp; Why Unnormalized \((t, m)\) Is a Saddle</h4>
               <p style="margin-bottom:0.4rem;">
-                <strong>1. Escort vs. Naive:</strong> In \(I_{1/2}(\eta:1) = \sum (2\eta_m + 2 - 4\sqrt{\eta_m})\Delta\Omega\), duality pairs \(D_m\) with \(2\sqrt{\eta_m}\), moving \(-\frac{n}{2}D_m\) into the <em>numerator</em> \(\eta^*_m = [1 - \frac{n}{2}D_m]_+^2\). Naive linear \(\sum D_m\eta_m\) traps \(+\frac{n}{2}D_m\) in the denominator \((1 + \frac{n}{2}D_m)^{-2} > 0\), staying positive even if \(100\%\) of flips land on Edge!
+                <strong>1. Banach-Dual Pairing vs. Naive Linear:</strong> By the exact joint Chain Rule of \(I_{1/2}\) on \(\mathcal{X}\times\mathcal{M}\) (1910 Riesz \(L^p\) duality in the Neveu cone \(\mathcal{L}_{1/2}\)), conditional data divergence pairs \(D_m\) with \(2\sqrt{\eta_m}\) rather than \(\eta_m\), moving \(-\frac{n}{2}D_m\) into the <em>numerator</em> \(\eta^*_m = [1 - \frac{n}{2}D_m]_+^2\). Naive linear \(\sum D_m\eta_m\) breaks the Chain Rule and traps \(+\frac{n}{2}D_m\) in the denominator \((1 + \frac{n}{2}D_m)^{-2} > 0\), staying positive even if \(100\%\) of flips land on Edge!
               </p>
               <p>
                 <strong>2. Horse Saddle \((+, -)\) vs. Cereal Bowl \((+, +)\):</strong> Keeping scale \(t > 0\) free gives \(F_{1/2}(t,m) = \frac{1}{2}t^2 N_m^2\), curving <strong>UP</strong> (\(+1\)) along \(t\) and <strong>DOWN</strong> (\(-\kappa t^2\)) across the coins—a <em>horse saddle</em> whose zero-curvature diagonals are the \(1+1\) lightcone (pinching shut as \(1/\sqrt{n} \to 0\)). Gibbs's \(-\ln(t e^{-nD_m}) = -\ln t + nD_m\) bends both upward into a \((+, +)\) bowl.
@@ -881,7 +881,7 @@
           <div>
             <div class="control-group">
               <div class="control-label">
-                <span>Escort / Hardness Dial \(\nu\)</span>
+                <span>Neveu / Horizon Exponent \(\nu\)</span>
                 <span class="mono" id="nuVal">0.50 (Self-Dual Hellinger)</span>
               </div>
               <input type="range" id="nuSlider" min="0.05" max="0.98" step="0.01" value="0.50" />
@@ -947,7 +947,7 @@
         <div class="eq-box">
           <h4>3. On-Shell Droplet Deficit \(\to\) Hilbert Action</h4>
           <div>$$t_\nu(x_0; g) = V_{d,\nu}r_H^d\!\left[1 - \frac{\nu\,r_H^2\,R(x_0)}{6(d\nu + 2\nu + 2)} + O(r_H^4)\right]$$</div>
-          <p>Minimizing \(\mathcal{A}'\) in \(\tilde{\mathcal{P}}(\Omega)\) cancels all escort powers on-shell, leaving local surviving Droplet mass whose \(O(r_H^2)\) deficit is governed by \(R\sqrt{|g|}\).</p>
+          <p>Minimizing the unnormalized Droplet Action \(\mathcal{A}'\) in \(\tilde{\mathcal{P}}(\Omega)\) cancels all dual-power terms on-shell, leaving local surviving Droplet mass whose \(O(r_H^2)\) deficit is governed by \(R\sqrt{|g|}\).</p>
         </div>
         <div class="eq-box">
           <h4>4. Conditional \(1 + 3\) Dimension Pincer (<code>ometric.pdf</code> + Droplet + \(\mathrm{STA}\))</h4>
@@ -972,19 +972,19 @@
         <article class="card">
           <div>
             <div class="tag-row">
-              <span class="tag tag-gold">New · Dec 2026</span>
-              <span class="tag tag-lean">Lean 4.36.0 · 22 Thms · 0 sorry</span>
+              <span class="tag tag-gold">Updated · Dec 2026</span>
+              <span class="tag tag-lean">Lean 4.36.0 · 33 Thms · Real Qubit Data</span>
             </div>
-            <h3>Epistemic Relativity: \((1+n)\)D Droplet–Einstein Inference</h3>
+            <h3>Epistemic Relativity: \((1+n)\)D Droplet–Einstein Inference &amp; Experimental Campaign</h3>
             <p>
-              Extends General Relativity beyond \((1+3)\)D spacetime to \((1+n)\)D Lorentzian cones sourced by raw data: \(\beta_{\mathrm{extinct}} = 2+\sqrt{2}\) binary-star fission, the exact Hellinger Riccati covariance law \(\Sigma - G_0\Sigma^{-1}G_0 = (1-\hat{\delta}_w)S_{\mathrm{Drop}}\) validated in <code>float64</code> on GPU up to \(p=1{,}024\) (<code>524,800</code>D), \(\mathrm{STA}^+\) wall-clock synchronization, \(\mathbb{Q}(\sqrt{21})\) cold black-hole remnants, and living <em>E.&nbsp;coli</em> <code>Cello</code> DNA circuit rescue (<code>15 &rarr; 11</code> gates, <code>221.7x</code> RPU).
+              Extends GR beyond \((1+3)\)D spacetime to \((1+n)\)D Lorentzian cones sourced by raw data: \(\beta_{\mathrm{extinct}} = 2+\sqrt{2}\) binary-star fission, Hellinger Riccati covariance up to \(p=1{,}024\) (<code>524,800</code>D), \(d&gt;3\) Lovelock &amp; \(d=6\) \(\mathrm{Sym}^+_3\) superspace, <em>E.&nbsp;coli</em> <code>Cello</code> DNA rescue (<code>15 &rarr; 11</code> gates, <code>221.7x</code> RPU), causal \(2\text{ pg}\) diamond gravitational cliffs, and real-hardware Pillar&nbsp;1 verification on <code>378,098</code> UC Berkeley QNL transmon <code>Q6</code> trajectories (\(|z_{\mathrm{lc}}| = 0.7030\) vs.\ \(0.7083\), \(8\text{–}13\times\) burst resilience, compact Kraus tails excluded \(&gt;6\sigma\)).
             </p>
           </div>
           <div class="card-links">
             <a href="https://github.com/zeugirdoR/epistemic-relativity">Repository</a>
             <a href="https://github.com/zeugirdoR/epistemic-relativity/blob/main/RESULTS.md">Technical Ledger</a>
             <a href="https://github.com/zeugirdoR/epistemic-relativity/tree/main/lean">Lean 4 Proofs</a>
-            <a href="https://github.com/zeugirdoR/epistemic-relativity/raw/main/cello_wetlab/DAMP_Lab_Cello_0xF601_Brief.pdf">Cello Brief (PDF)</a>
+            <a href="https://github.com/zeugirdoR/epistemic-relativity/raw/main/paper/TOI_Experimental_Campaign_2026.pdf">Campaign 2026 (PDF)</a>
           </div>
         </article>
 
@@ -1076,8 +1076,8 @@
         <div class="repo-item">
           <div>
             <a class="repo-name" href="https://github.com/zeugirdoR/epistemic-relativity" target="_blank" rel="noopener">zeugirdoR/epistemic-relativity</a>
-            <span class="repo-tag">Lean 4.36.0 · 524,800D GPU · Cello DNA</span>
-            <span class="archive-note">General Relativity beyond \((1+3)\)D physical spacetime: \((1+n)\)D Droplet–Einstein inference sourced by raw data, \(\beta_{\mathrm{extinct}} = 2+\sqrt{2}\) binary-star topological fission, exact Hellinger Matrix Riccati covariance censorship up to <code>524,800</code> dimensions (<code>p = 1,024</code>, beating Ledoit–Wolf 2004 &amp; 2020 on 144-channel power grids), Hestenes \(\mathrm{STA}^+\) wall-clock synchronization, \(\mathbb{Q}(\sqrt{21})\) cold black-hole remnants, and single-strain <em>E.&nbsp;coli</em> <code>Cello</code> DNA circuit synthesis (<code>15 &rarr; 11</code> gates, <code>221.7x</code> RPU).</span>
+            <span class="repo-tag">Lean 4.36.0 · 33 Thms · 524,800D GPU · QNL Qubit Data</span>
+            <span class="archive-note">General Relativity beyond \((1+3)\)D physical spacetime: \((1+n)\)D Droplet–Einstein inference sourced by raw data, \(\beta_{\mathrm{extinct}} = 2+\sqrt{2}\) binary-star fission, Hellinger Matrix Riccati covariance up to <code>524,800</code>D, higher-dimensional \(d&gt;3\) Lovelock &amp; \(d=6\) \(\mathrm{Sym}^+_3\) superspace, \(\mathrm{STA}^+\) clock synchronization, <em>E.&nbsp;coli</em> <code>Cello</code> DNA rescue (<code>15 &rarr; 11</code> gates), hardened causal \(2\text{ pg}\) diamond gravitational cliffs, and real-hardware Pillar&nbsp;1 verification on <code>378,098</code> UC Berkeley QNL transmon trajectories.</span>
           </div>
           <div class="archive-links">
             <a href="https://github.com/zeugirdoR/epistemic-relativity" target="_blank" rel="noopener">GitHub</a>
@@ -1744,7 +1744,7 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // 2026 Escort Droplet: max(1 - miss - 0.5*theta^2, 0)^(1/nu)
+        // 2026 Unnormalized Droplet: max(1 - miss - 0.5*theta^2, 0)^(1/nu)
         ctx.strokeStyle = "#f4d03f";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -1762,7 +1762,7 @@
         ctx.font = "12px ui-monospace, monospace";
         ctx.fillText("Upper: Unnormalized Cone (t, θ) & Milne K=-1 Slices", 20, 28);
         ctx.fillStyle = "#f4d03f";
-        ctx.fillText("― Escort Droplet η*(θ)", 20, coneBaseY + 20);
+        ctx.fillText("― Droplet η*(θ)", 20, coneBaseY + 20);
         ctx.fillStyle = "#c39bd3";
         ctx.fillText("--- 2003 Student-t Tail", 205, coneBaseY + 20);
         ctx.fillStyle = "#ec7063";
@@ -1910,9 +1910,9 @@
           const theta = Math.pow(Math.sin(rad), 2);
           const D = 4.0 * (1.0 - sp * Math.cos(rad - phiObs));
           const N = 1.0 - 0.5 * n * D;
-          const escort = N > 0 ? N * N : 0.0;
+          const droplet = N > 0 ? N * N : 0.0;
           const naive = 1.0 / Math.pow(1.0 + 0.5 * n * D, 2);
-          return { m: idx + 1, deg, rad, theta, D, N, escort, naive };
+          return { m: idx + 1, deg, rad, theta, D, N, droplet, naive };
         });
 
         // Closest interior coin for discrete 2nd-difference Hessian wrt ds = 2*dphi = pi/9
@@ -1923,17 +1923,17 @@
         });
         const cIdx = Math.max(1, Math.min(7, bestIdx));
         const ds = Math.PI / 9.0;
-        const fL = 0.5 * rows[cIdx - 1].escort;
-        const fC = 0.5 * rows[cIdx].escort;
-        const fR = 0.5 * rows[cIdx + 1].escort;
+        const fL = 0.5 * rows[cIdx - 1].droplet;
+        const fC = 0.5 * rows[cIdx].droplet;
+        const fR = 0.5 * rows[cIdx + 1].droplet;
         const d2Drop = (fR - 2 * fC + fL) / (ds * ds);
         const gL = n * rows[cIdx - 1].D;
         const gC = n * rows[cIdx].D;
         const gR = n * rows[cIdx + 1].D;
         const d2Gibbs = (gR - 2 * gC + gL) / (ds * ds);
 
-        const vSurv9 = rows.reduce((acc, r) => acc + r.escort * dOmega, 0.0);
-        const nAlive = rows.filter(r => r.escort > 0).length;
+        const vSurv9 = rows.reduce((acc, r) => acc + r.droplet * dOmega, 0.0);
+        const nAlive = rows.filter(r => r.droplet > 0).length;
         const z1Cur = cZ1[n];
         const z2Cur = cZ2[n];
         const extinct = z1Cur <= 0 && nAlive === 0;
@@ -1950,14 +1950,14 @@
           outWin.style.color = "#196f52";
         }
 
-        const peakFtt = rows[cIdx].escort.toFixed(2);
+        const peakFtt = rows[cIdx].droplet.toFixed(2);
         outSaddle.textContent = extinct ? "(0, 0) Extinct" : "(+" + peakFtt + ", " + d2Drop.toFixed(2) + " t²)";
         outBowl.textContent = "(+1/t², +" + d2Gibbs.toFixed(2) + ")";
 
         const critEpsPct = ((1.0 - Math.pow(Math.max(0.0, 1.0 - 0.5 / n), 2)) * 100.0).toFixed(1);
         if (extinct) {
           statusBox.className = "status-banner status-extinct";
-          statusBox.textContent = "HORIZON EXTINCTION (ε = " + epsPct.toFixed(1) + "% ≥ " + critEpsPct + "%): Escort Droplet = 0 on all 9 coins, while Naive Linear still sums to " + rows.reduce((a, r) => a + r.naive * dOmega, 0).toFixed(3) + "!";
+          statusBox.textContent = "HORIZON EXTINCTION (ε = " + epsPct.toFixed(1) + "% ≥ " + critEpsPct + "%): Droplet = 0 on all 9 coins, while Naive Linear still sums to " + rows.reduce((a, r) => a + r.naive * dOmega, 0).toFixed(3) + "!";
         } else {
           statusBox.className = "status-banner status-alive";
           statusBox.textContent = nAlive + "/9 discrete coins active inside horizon (extinction threshold at n=" + n + " is ε ≥ " + critEpsPct + "%).";
@@ -1965,19 +1965,19 @@
 
         // Update compact table
         tbody.innerHTML = rows.map((r, idx) => {
-          const cls = r.escort <= 0 ? "dead-coin" : (idx === bestIdx ? "peak-coin" : "");
+          const cls = r.droplet <= 0 ? "dead-coin" : (idx === bestIdx ? "peak-coin" : "");
           return `<tr class="${cls} mono">` +
             `<td>${r.m}</td>` +
             `<td>${r.deg}°</td>` +
             `<td>${r.theta.toFixed(3)}</td>` +
             `<td>${r.D.toFixed(3)}</td>` +
             `<td>${r.N >= 0 ? "+" + r.N.toFixed(3) : r.N.toFixed(3)}</td>` +
-            `<td>${r.escort <= 0 ? "0" : r.escort.toFixed(4)}</td>` +
+            `<td>${r.droplet <= 0 ? "0" : r.droplet.toFixed(4)}</td>` +
             `<td>${r.naive.toFixed(4)}</td>` +
           `</tr>`;
         }).join("");
 
-        // ---- Draw Canvas (Left: Radius-2 Quarter-Circle; Right-Top: Escort vs Naive; Right-Bottom: Evidence vs n) ----
+        // ---- Draw Canvas (Left: Radius-2 Quarter-Circle; Right-Top: Droplet vs Naive; Right-Bottom: Evidence vs n) ----
         const W = canvas.width, H = canvas.height;
         ctx.clearRect(0, 0, W, H);
 
@@ -2060,9 +2060,9 @@
         rows.forEach(r => {
           const cx = toX(2 * Math.cos(r.rad));
           const cy = toY(2 * Math.sin(r.rad));
-          const alive = r.escort > 0;
+          const alive = r.droplet > 0;
           ctx.beginPath();
-          ctx.arc(cx, cy, alive ? 4 + 5.5 * r.escort : 3, 0, Math.PI * 2);
+          ctx.arc(cx, cy, alive ? 4 + 5.5 * r.droplet : 3, 0, Math.PI * 2);
           ctx.fillStyle = alive ? "#f4d03f" : "#18243c";
           ctx.strokeStyle = alive ? "#ffffff" : "rgba(255,255,255,0.38)";
           ctx.lineWidth = 1.3;
@@ -2090,14 +2090,14 @@
         ctx.strokeStyle = "rgba(255,255,255,0.12)";
         ctx.beginPath(); ctx.moveTo(322, 12); ctx.lineTo(322, H - 12); ctx.stroke();
 
-        // ---- Right-Top: Escort Bars vs Naive Curve [x: 356..664, y: 32..182] ----
+        // ---- Right-Top: Droplet Bars vs Naive Curve [x: 356..664, y: 32..182] ----
         const bx0 = 358, bwPlot = W - bx0 - 16, by0 = 34, bhPlot = 138;
         const boy = by0 + bhPlot;
 
         ctx.fillStyle = "rgba(255,255,255,0.86)";
         ctx.font = "bold 11px ui-monospace, monospace";
         ctx.textAlign = "left";
-        ctx.fillText("Escort [1−½nD]₊² (gold) vs Naive (purple)", bx0 - 16, 22);
+        ctx.fillText("Droplet [1−½nD]₊² (gold) vs Naive (purple)", bx0 - 16, 22);
 
         ctx.strokeStyle = "rgba(255,255,255,0.1)";
         [0, 0.5, 1.0].forEach(v => {
@@ -2112,17 +2112,17 @@
         const slot = bwPlot / 9.0;
         rows.forEach((r, i) => {
           const xc = bx0 + (i + 0.5) * slot;
-          if (r.escort > 0) {
+          if (r.droplet > 0) {
             ctx.fillStyle = "rgba(244, 208, 63, 0.85)";
             const barW = slot * 0.56;
-            ctx.fillRect(xc - barW / 2, boy - r.escort * bhPlot, barW, r.escort * bhPlot);
+            ctx.fillRect(xc - barW / 2, boy - r.droplet * bhPlot, barW, r.droplet * bhPlot);
           } else {
             ctx.fillStyle = "rgba(255,255,255,0.35)";
             ctx.font = "9px ui-monospace, monospace";
             ctx.textAlign = "center";
             ctx.fillText("0", xc, boy - 2);
           }
-          ctx.fillStyle = r.escort > 0 ? "#ffffff" : "rgba(255,255,255,0.42)";
+          ctx.fillStyle = r.droplet > 0 ? "#ffffff" : "rgba(255,255,255,0.42)";
           ctx.font = "9px ui-monospace, monospace";
           ctx.textAlign = "center";
           ctx.fillText(String(r.m), xc, boy + 12);

@@ -74,7 +74,7 @@ def make_fig1():
     ax1.legend(loc="upper right", framealpha=0.92)
     ax1.grid(True, alpha=0.22)
 
-    # Panel B: Misspecification Horizon Extinction (Escort Droplet vs 2003 Student-t Tail)
+    # Panel B: Misspecification Horizon Extinction (Unnormalized Droplet vs 2003 Student-t Tail)
     u = np.linspace(-1.8, 1.8, 500)
     beta_nu = 1.0
     # Three misspecification levels E_approx: 0.0 (well-specified), 0.55 (stressed), 1.05 (falsified > 1)
@@ -135,7 +135,7 @@ def make_fig2():
 
     ax1.axvline(0.5, color="#566573", ls=":", lw=1.1, label=r"Self-Dual $\nu = 1/2$ ($c_{4,1/2} = 1/60$)")
     ax1.scatter([], [], color="black", s=28, label=r"Exact Quadrature on $S^d$ ($r_H = 0.04$)")
-    ax1.set_xlabel(r"Escort / Horizon Hardness Exponent $\nu$")
+    ax1.set_xlabel(r"Neveu / Horizon Exponent $\nu$")
     ax1.set_ylabel(r"Hilbert Curvature Coefficient $c_{d,\nu}$ in $-\,c_{d,\nu} R(x_0) r_H^2$")
     ax1.set_title(r"(a) Intrinsic Droplet Deficit $\to \int R\sqrt{|g|}\,d^dx$")
     ax1.legend(loc="upper left", framealpha=0.92)
